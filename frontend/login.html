@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoadSense — Access Control</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+
+</head>
+<body id="page-body">
+
+  <div class="video-container">
+    <video autoplay loop muted playsinline class="bg-video">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-network-lines-and-dots-loop-27538-large.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <div class="orb orb-primary"></div>
+  <div class="orb orb-secondary"></div>
+
+  <div class="login-wrapper drop-in">
+    
+    <div class="ai-sentinel" id="ai-sentinel">
+      <div class="sentinel-head" id="sentinel-head">
+        <div class="sentinel-gloss"></div>
+        <div class="visor" id="visor">
+          <div class="visor-scanner"></div>
+          <div class="visor-icon" id="visor-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="eye-track">
+          <div class="eye" id="eye">
+            <div class="iris" id="iris"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sentinel-glow" id="sentinel-glow"></div>
+    </div>
+
+    <!-- GLASS CARD WITH INTEGRATED LAMP -->
+    <div class="login-glass-card" id="tilt-card">
+      <div class="card-glare" id="card-glare"></div>
+
+      <!-- INTEGRATED CORNER DESK LAMP SWITCH -->
+      <div class="card-lamp-widget">
+        <div class="mini-lamp-container" id="pull-chain-wrapper">
+          <div class="mini-shade" id="lamp-shade">
+            <div class="mini-glow"></div>
+          </div>
+          <div class="mini-stand"></div>
+          <div class="mini-chain" id="chain-wire"></div>
+          <div class="mini-bead"></div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- PANEL 1: LOGIN FORM -->
+      <!-- ============================================== -->
+      <div id="login-panel" class="auth-panel">
+        <div class="brand">
+          <h2 data-i18n="login_title">ROADSENSE</h2>
+          <p data-i18n="login_subtitle">Access Quantum Neural Profile</p>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div class="input-group">
+            <div class="custom-dropdown" style="pointer-events: none;">
+              <div class="dropdown-selected" style="justify-content: center; background: rgba(6, 182, 212, 0.05); border-color: rgba(6, 182, 212, 0.3);">
+                <span id="selected-text" style="color: var(--primary-light); letter-spacing: 0.1em; font-weight: 800;" data-i18n="login_secure">SECURE LOGIN</span>
+              </div>
+              <input type="hidden" id="user-role" value="authority">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-wrapper">
+              <input type="email" id="officer-id" placeholder=" " value="" autocomplete="off" required>
+              <label for="officer-id" id="email-label" data-i18n="login_email">Email Address</label>
+              <div class="input-border"></div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-wrapper">
+              <input type="password" id="passkey" placeholder=" " value="" required>
+              <label for="passkey" data-i18n="login_passkey">Passkey</label>
+              <button type="button" class="toggle-password-btn" id="toggle-pwd-btn">
+                <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+              <div class="input-border"></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <label class="remember-label">
+              <input type="checkbox" id="remember-me" checked> <span data-i18n="login_remember">Remember me</span>
+            </label>
+            <a href="#" id="forgot-btn" class="forgot-link" data-i18n="login_forgot">Forgot Key?</a>
+          </div>
+
+          <button type="submit" class="magnetic-btn group" id="login-btn">
+            <div class="btn-background"></div>
+            <span class="btn-text" data-i18n="login_auth_btn">Authenticate Profile</span>
+            <div class="btn-flare"></div>
+          </button>
+          
+          <div class="signup-prompt">
+            <span data-i18n="login_need_clearance">Need operative clearance?</span> <a href="signing.html" data-i18n="login_register_link">Register profile</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- PANEL 2: PASSWORD RESET PROTOCOL -->
+      <!-- ============================================== -->
+      <div id="reset-panel" class="auth-panel" style="display: none;">
+        <div class="brand">
+          <h2 data-i18n="reset_title">Key Recovery</h2>
+          <p data-i18n="reset_subtitle">Establish New Secure Passkey Protocol</p>
+        </div>
+
+        <form id="reset-form" novalidate>
+          <div class="input-group">
+            <div class="input-wrapper">
+              <input type="email" id="reset-email" placeholder=" " value="" required readonly style="background: rgba(6, 182, 212, 0.05); color: var(--primary-light);">
+              <label for="reset-email" data-i18n="reset_email">Target Authorization Email</label>
+              <div class="input-border"></div>
+            </div>
+          </div>
+
+          <div class="otp-section-wrapper">
+            <div class="otp-label-info" data-i18n="reset_otp_info">Enter 6-digit recovery code:</div>
+            <div class="otp-container">
+              <input type="text" class="otp-input reset-otp" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+              <input type="text" class="otp-input reset-otp" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+              <input type="text" class="otp-input reset-otp" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+              <input type="text" class="otp-input reset-otp" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+              <input type="text" class="otp-input reset-otp" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+              <input type="text" class="otp-input reset-otp" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+            </div>
+            <div class="otp-timer" id="reset-otp-timer" data-i18n="reset_otp_timer">Code expires in 01:00</div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-wrapper">
+              <input type="password" id="new-passkey" placeholder=" " required>
+              <label for="new-passkey" data-i18n="reset_new_passkey">New Passkey</label>
+              <button type="button" class="toggle-password-btn" id="toggle-reset-pwd-btn">
+                <svg id="reset-eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+              <div class="input-border"></div>
+            </div>
+            
+            <div class="strength-meter-container">
+              <div class="strength-bar" id="reset-strength-bar"></div>
+            </div>
+
+            <ul class="password-checklist" id="reset-password-checklist">
+              <li id="reset-length-check" class="invalid" data-i18n="pwd_len">At least 8 characters</li>
+              <li id="reset-uppercase-check" class="invalid" data-i18n="pwd_up">At least one uppercase letter</li>
+              <li id="reset-number-check" class="invalid" data-i18n="pwd_num">At least one number</li>
+              <li id="reset-special-check" class="invalid" data-i18n="pwd_spec">At least one special char</li>
+            </ul>
+          </div>
+
+          <button type="submit" class="magnetic-btn group" id="confirm-reset-btn" style="margin-top: 10px;">
+            <div class="btn-background" style="background: linear-gradient(135deg, var(--success), #059669);"></div>
+            <span class="btn-text" data-i18n="reset_confirm_btn">Confirm & Update Key</span>
+            <div class="btn-flare"></div>
+          </button>
+          
+          <div class="signup-prompt">
+            <a href="#" id="back-to-login-btn" style="margin-left: 0; color: var(--text-muted);" data-i18n="reset_back">← Return to Login page</a>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ANIMATED SECURITY ALERT MODAL -->
+  <div id="custom-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-icon">⚠️</div>
+      <h3 id="modal-title" data-i18n="modal_title">Security Alert</h3>
+      <p id="modal-message" data-i18n="modal_message">Please enter your Official Email first to recover your key.</p>
+      <button type="button" class="modal-close-btn" onclick="closeModal()" data-i18n="modal_close">Acknowledge & Close</button>
+    </div>
+  </div>
+
+
+  <script src="login.js"></script>
+</body>
+</html>
