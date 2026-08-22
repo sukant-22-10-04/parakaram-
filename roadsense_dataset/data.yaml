@@ -1,0 +1,10 @@
+path: C:/Soham_VS/YOLO_road_detection/roadsense_dataset
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: pothole
+  1: alligator_crack
+  2: longitudinal_crack
+  3: transverse_crack
