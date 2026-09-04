@@ -34,3 +34,17 @@ Thumbs.db
 
 # Logs
 *.log
+# Depth Anything V2 generated outputs
+model2/depth/
+model2/crops/
+
+# Model 2 calibration raw dataset
+model2/calibration/images/
+model2/calibration/depths/
+model2/calibration/labels/
+
+# Temporary/duplicate calibration file
+model2/calibration/calibration_data.csv.txt
+
+# Keep the trained YOLO model in GitHub
+!models/best.pt
