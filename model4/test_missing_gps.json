@@ -1,0 +1,1 @@
+[{"detection_id":"gps_001","latitude":20.2961,"longitude":85.8245,"class_name":"pothole","confidence":0.91,"capture_timestamp":"2026-09-10T10:00:00","volume_m3":0.020},{"detection_id":"gps_002","latitude":null,"longitude":null,"class_name":"pothole","confidence":0.87,"capture_timestamp":"2026-09-10T10:00:03","volume_m3":0.015}]

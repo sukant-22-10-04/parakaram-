@@ -1,0 +1,56 @@
+[
+  {
+    "detection_id": "det_001",
+    "latitude": 20.2961,
+    "longitude": 85.8245,
+    "class_name": "pothole",
+    "confidence": 0.92,
+    "capture_timestamp": "2026-09-11T09:00:00",
+    "volume_m3": 0.025
+  },
+  {
+    "detection_id": "det_002",
+    "latitude": 20.296115,
+    "longitude": 85.824515,
+    "class_name": "pothole",
+    "confidence": 0.87,
+    "capture_timestamp": "2026-09-11T09:00:02",
+    "volume_m3": 0.020
+  },
+  {
+    "detection_id": "det_003",
+    "latitude": 20.2975,
+    "longitude": 85.8260,
+    "class_name": "pothole",
+    "confidence": 0.89,
+    "capture_timestamp": "2026-09-11T09:01:00",
+    "volume_m3": 0.030
+  },
+  {
+    "detection_id": "det_004",
+    "latitude": 20.2978,
+    "longitude": 85.8263,
+    "class_name": "longitudinal_crack",
+    "confidence": 0.81,
+    "capture_timestamp": "2026-09-11T09:01:05",
+    "volume_m3": 0.000
+  },
+  {
+    "detection_id": "det_005",
+    "latitude": 20.3100,
+    "longitude": 85.8400,
+    "class_name": "pothole",
+    "confidence": 0.95,
+    "capture_timestamp": "2026-09-11T09:05:00",
+    "volume_m3": 0.045
+  },
+  {
+    "detection_id": "det_006",
+    "latitude": 20.310015,
+    "longitude": 85.840015,
+    "class_name": "pothole",
+    "confidence": 0.88,
+    "capture_timestamp": "2026-09-11T09:05:02",
+    "volume_m3": 0.040
+  }
+]

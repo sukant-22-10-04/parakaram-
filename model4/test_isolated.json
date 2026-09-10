@@ -1,0 +1,11 @@
+[
+  {
+    "detection_id": "isolated_001",
+    "latitude": 20.3500,
+    "longitude": 85.9000,
+    "class_name": "pothole",
+    "confidence": 0.91,
+    "capture_timestamp": "2026-09-11T10:00:00",
+    "volume_m3": 0.030
+  }
+]
