@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoadSense — Main Dashboard</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <link rel="stylesheet" href="../css/dashboard.css?v=map2">
+</head>
+<body class="dark-theme">
+
+  <!-- Background Ambient Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="dashboard-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar glass-panel">
+      
+      <!-- BRAND & INTEGRATED LAMP SWITCH -->
+      <div class="sidebar-brand">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-road brand-icon"></i>
+          <span>ROADSENSE</span>
+        </div>
+        
+        <div class="mini-lamp-container" id="pull-chain-wrapper" style="transform: scale(0.9); margin-top: -10px;">
+          <div class="mini-shade" id="lamp-shade">
+            <div class="mini-glow"></div>
+          </div>
+          <div class="mini-chain" id="chain-wire"></div>
+          <div class="mini-bead"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-target="dashboard-section">
+          <i class="fa-solid fa-chart-line"></i> Overview
+        </button>
+        <button class="nav-btn" data-target="map-section">
+          <i class="fa-solid fa-map-location-dot"></i> 3D Road Map <span class="badge new-badge">LIVE</span>
+        </button>
+        <button class="nav-btn" data-target="telemetry-section">
+          <i class="fa-solid fa-video"></i> Live Camera Feed
+        </button>
+        <button class="nav-btn" data-target="depth-section">
+          <i class="fa-solid fa-cube"></i> 3D Depth & Profiling
+        </button>
+        <button class="nav-btn" data-target="tenders-section">
+          <i class="fa-solid fa-file-contract"></i> Repair Contracts
+        </button>
+        <button class="nav-btn" data-target="audit-section">
+          <i class="fa-solid fa-clipboard-check"></i> Quality Check
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <div class="status-dot pulsing"></div>
+          <span>SYSTEM ONLINE</span>
+        </div>
+        <button class="logout-btn" id="sidebar-logout-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- TOP HEADER -->
+      <header class="top-header glass-panel">
+        <div class="header-left">
+          <h2 id="current-page-title" class="scramble-text" data-original="Overview">Overview</h2>
+          <span class="team-badge">TEAM NULL | PARAKRAM 1.0</span>
+        </div>
+        
+        <div class="header-right" style="display: flex; align-items: center; gap: 14px;">
+          <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+            <div class="user-info">
+              <span class="user-name" id="top-user-name">Registered Operator</span>
+              <span class="user-role">Road Authority Operative</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SCROLLABLE SECTIONS CONTAINER -->
+      <div class="sections-container">
+        
+        <!-- SECTION 1: OVERVIEW -->
+        <section id="dashboard-section" class="content-section active">
+          <!-- KPI ROW WITH ANIMATED COUNTERS -->
+          <div class="kpi-grid">
+            <div class="kpi-card glass-panel fade-in-up" style="animation-delay: 0.1s;">
+              <div class="kpi-icon text-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="kpi-data">
+                <h3 class="scramble-text" data-original="Total Damages">Total Damages</h3>
+                <p class="kpi-value count-up" id="kpi-total-damages" data-target="0">0</p>
+                <span class="kpi-trend text-red" id="kpi-damages-trend"><i class="fa-solid fa-brain"></i> Run YOLO to detect</span>
+              </div>
+            </div>
+            <div class="kpi-card glass-panel fade-in-up" style="animation-delay: 0.2s;">
+              <div class="kpi-icon text-amber"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="kpi-data">
+                <h3 class="scramble-text" data-original="Damage Level">Damage Level</h3>
+                <p class="kpi-value"><span class="count-up" id="kpi-damage-level" data-target="0">0</span>%</p>
+                <span class="kpi-trend text-amber" id="kpi-level-trend"><i class="fa-solid fa-minus"></i> Run YOLO to measure</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL SURVEY TELEMETRY & LIVE DEFECT FEED -->
+          <div class="live-stream-container glass-panel fade-in-up" style="animation-delay: 0.45s; display: flex; flex-direction: column; margin-bottom: 20px;">
+            <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <h3 class="scramble-text" data-original="Live Defect Feed & Event Log"><i class="fa-solid fa-list-check text-cyan"></i> Live Defect Feed & Event Log</h3>
+                <div class="live-indicator" id="defect-feed-badge" style="background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.3); color: #94a3b8;">STANDBY</div>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="upload-action-btn btn-glow-green" onclick="document.querySelector('.nav-btn[data-target=\'map-section\']').click()" style="padding: 6px 14px; font-size: 0.74rem;">
+                  <i class="fa-solid fa-map-location-dot"></i> View 3D Map
+                </button>
+                <button type="button" class="upload-action-btn btn-secondary" onclick="document.querySelector('.nav-btn[data-target=\'depth-section\']').click()" style="padding: 6px 14px; font-size: 0.74rem;">
+                  <i class="fa-solid fa-cube text-cyan"></i> 3D Depth & Profiling
+                </button>
+                <button type="button" class="upload-action-btn btn-secondary" id="btn-open-notify-authority-overview" style="padding: 6px 14px; font-size: 0.74rem; border-color: rgba(245,158,11,0.5); color: #fde68a;">
+                  <i class="fa-solid fa-bullhorn text-amber"></i> Notify Authority
+                </button>
+              </div>
+            </div>
+            <ul class="incident-list" id="incident-list" style="flex: 1; max-height: 380px; overflow-y: auto; padding-right: 4px;">
+              <!-- Populated via JS -->
+            </ul>
+          </div>
+
+          <!-- OVERVIEW ROAD DAMAGE VISUAL SNAPSHOTS STRIP -->
+          <div class="overview-damage-gallery-panel glass-panel fade-in-up" style="margin-top: 20px; padding: 18px; animation-delay: 0.65s;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h3 style="font-size: 1.05rem; font-weight: 700; color: #f8fafc; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-camera-retro text-amber"></i> Road Defect Visual Evidence Reel
+              </h3>
+              <button type="button" class="upload-action-btn btn-secondary" onclick="document.querySelector('.nav-btn[data-target=\'map-section\']').click()" style="padding: 6px 12px; font-size: 0.72rem;">
+                <i class="fa-solid fa-map-location-dot"></i> View on Map
+              </button>
+            </div>
+            <div id="overview-damage-images-reel" style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px;">
+              <div style="color: var(--text-muted); font-size: 0.8rem; padding: 12px; width: 100%; text-align: center;">
+                No damage snapshots logged yet. Extract frames or run live dashcam to record road evidence.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: 3D MAP -->
+        <section id="map-section" class="content-section">
+          <div class="map-wrapper glass-panel">
+            <div class="panel-header map-header">
+              <div>
+                <h3 class="scramble-text" data-original="3D Road Map">3D Road Map</h3>
+                <p id="map-status">📍 Map ready — Start Live Camera or run YOLO detection to plot road defects.</p>
+              </div>
+              <div class="map-controls">
+                <button type="button" class="filter-btn active">All</button>
+                <button type="button" class="filter-btn text-red">High Risk</button>
+                <button type="button" class="filter-btn text-amber">Medium Risk</button>
+                <button type="button" class="upload-action-btn btn-secondary" id="btn-locate-me" style="padding: 6px 12px; font-size: 0.72rem;">
+                  <i class="fa-solid fa-crosshairs"></i> Locate Me
+                </button>
+              </div>
+            </div>
+            
+            <div class="real-map-container" id="real-map" aria-label="Live GPS road map"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: LIVE CAMERA & INGESTION HUB -->
+        <section id="telemetry-section" class="content-section">
+          <div class="wireframe-panel glass-panel">
+            <div class="panel-header" style="width: 100%;">
+              <div>
+                <h3 class="scramble-text" data-original="Live Dashcam & Real-time GPS Tracker">Live Dashcam & Real-time GPS Tracker</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Continuous road telemetry, AI pothole scanning & live GPS synchronization with gps_data.csv</p>
+              </div>
+              <div class="live-indicator" id="dashcam-top-badge"><i class="fa-solid fa-satellite-dish"></i> GPS READY</div>
+            </div>
+
+            <!-- DASHCAM VIEWPORT WITH HUD OVERLAY -->
+            <div class="camera-preview-panel dashcam-panel">
+              <div class="dashcam-viewport-container">
+                <video id="live-camera" autoplay muted playsinline></video>
+                <canvas id="camera-detection-canvas"></canvas>
+                
+                <!-- HUD Overlays -->
+                <div class="dashcam-hud-top">
+                  <div class="camera-overlay" id="camera-overlay">
+                    <span class="hud-rec-dot"></span>
+                    <span id="camera-overlay-text">CAMERA OFFLINE</span>
+                  </div>
+                  <div class="hud-gps-badge" id="hud-gps-badge">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span id="hud-gps-status">GPS STANDBY</span>
+                    <span class="hud-gps-coords" id="hud-gps-coords">--.----, --.----</span>
+                  </div>
+                </div>
+
+                <!-- HUD Center Hazard Banner -->
+                <div id="dashcam-hazard-alert" class="dashcam-hazard-alert" style="display: none;">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <span id="dashcam-alert-text">POTHOLE DETECTED</span>
+                  <span class="hazard-badge" id="dashcam-alert-conf">CONF: 94%</span>
+                </div>
+
+                <!-- HUD Bottom Telemetry Bar -->
+                <div class="dashcam-hud-bottom">
+                  <div class="hud-stat-item">
+                    <span class="hud-stat-label">AI SCAN:</span>
+                    <span class="hud-stat-value text-green" id="hud-ai-status">READY</span>
+                  </div>
+                  <div class="hud-stat-item">
+                    <span class="hud-stat-label">HAZARDS FOUND:</span>
+                    <span class="hud-stat-value text-amber" id="hud-hazard-count">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Controls Toolbar -->
+              <div class="dashcam-toolbar">
+                <div class="camera-controls">
+                  <button type="button" class="upload-action-btn btn-glow-green" id="start-camera-btn">
+                    <i class="fa-solid fa-video"></i> Start Dashcam & GPS
+                  </button>
+                  <button type="button" class="upload-action-btn" id="stop-camera-btn" disabled>
+                    <i class="fa-solid fa-circle-stop"></i> Stop Dashcam
+                  </button>
+                  <button type="button" class="upload-action-btn btn-secondary" id="download-video-btn" title="Download recorded dashcam video file">
+                    <i class="fa-solid fa-download"></i> Download Video
+                  </button>
+                  <button type="button" class="upload-action-btn btn-secondary" id="download-gps-csv-btn" title="Download current live GPS CSV log">
+                    <i class="fa-solid fa-file-csv"></i> Download GPS CSV
+                  </button>
+                </div>
+
+                <div class="dashcam-toggles">
+                  <label class="hud-toggle-label">
+                    <input type="checkbox" id="toggle-ai-scan" checked>
+                    <span><i class="fa-solid fa-brain"></i> Auto Pothole Scan</span>
+                  </label>
+                  <label class="hud-toggle-label" title="Simulate realistic route movement if device has fixed GPS">
+                    <input type="checkbox" id="toggle-sim-gps">
+                    <span><i class="fa-solid fa-car-side"></i> Route Simulation</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="camera-status" class="file-status-text">Camera and Geolocation permission required to start live road scan.</div>
+              
+              <!-- Live Telemetry Stream Feed -->
+              <div class="live-telemetry-feed" id="live-telemetry-feed">
+                <div class="telemetry-feed-header">
+                  <span><i class="fa-solid fa-terminal"></i> Live Telemetry & GPS Event Stream</span>
+                  <button type="button" class="feed-clear-btn" id="clear-feed-btn"><i class="fa-solid fa-eraser"></i> Clear</button>
+                </div>
+                <div class="telemetry-feed-content" id="telemetry-feed-logs">
+                  <div class="feed-log-entry info"><span class="log-time">[STANDBY]</span> Dashcam system initialized. Ready to begin live road scanning and GPS logging.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="upload-hub-grid">
+              <div class="upload-dropzone glass-panel" id="video-dropzone">
+                <i class="fa-solid fa-file-video upload-icon"></i>
+                <h4>Upload Dashcam Footage</h4>
+                <p>Drag & drop MP4, AVI or MOV files here</p>
+                <input type="file" id="video-file-input" accept="video/*" hidden>
+                <button type="button" class="upload-action-btn" onclick="document.getElementById('video-file-input').click()">
+                  Browse Video Files
+                </button>
+                <div id="video-file-name" class="file-status-text"></div>
+              </div>
+
+              <div class="upload-dropzone glass-panel" id="coord-dropzone">
+                <i class="fa-solid fa-file-code upload-icon"></i>
+                <h4>Upload Coordinate Logs</h4>
+                <p>Drag & drop GPS CSV, JSON or telemetry logs</p>
+                <input type="file" id="coord-file-input" accept=".csv,.json,.txt" hidden>
+                <button type="button" class="upload-action-btn" onclick="document.getElementById('coord-file-input').click()">
+                  Browse Coordinate Files
+                </button>
+                <div id="coord-file-name" class="file-status-text"></div>
+              </div>
+            </div>
+
+            <!-- Upload Place GPS Configuration Bar -->
+            <div class="glass-panel" style="margin-top: 18px; padding: 14px 20px; border-radius: 12px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.25);">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <i class="fa-solid fa-location-crosshairs text-cyan" style="font-size: 1.1rem;"></i>
+                  <span style="font-weight: 700; font-size: 0.9rem; color: #f1f5f9;">Uploaded Place GPS / Video Location</span>
+                </div>
+                <button type="button" class="upload-action-btn btn-secondary" id="btn-detect-live-gps" style="padding: 6px 14px; font-size: 0.78rem;">
+                  <i class="fa-solid fa-location-arrow text-cyan"></i> Auto-Detect Live Device GPS
+                </button>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 140px;">
+                  <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Latitude</label>
+                  <input type="number" step="any" id="upload-place-lat" placeholder="e.g. 20.2382" style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 8px; color: #38bdf8; font-family: var(--font-mono); font-size: 0.85rem;">
+                </div>
+                <div style="flex: 1; min-width: 140px;">
+                  <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Longitude</label>
+                  <input type="number" step="any" id="upload-place-lon" placeholder="e.g. 85.7233" style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 8px; color: #38bdf8; font-family: var(--font-mono); font-size: 0.85rem;">
+                </div>
+                <div style="flex: 1.5; min-width: 180px;">
+                  <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Location Status / Name</label>
+                  <div id="upload-place-name" style="padding: 8px 12px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; color: var(--text-muted); font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    Ready. Coordinates will anchor detected defects to this place.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ingestion-control-panel" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 18px;">
+              <button type="button" class="upload-action-btn btn-secondary" id="btn-extract-frames" style="padding: 13px 24px; font-size: 0.88rem; font-weight: 700;">
+                <i class="fa-solid fa-film text-cyan"></i> 1. Extract Video Frames
+              </button>
+              <button type="button" class="upload-action-btn btn-glow-green" id="btn-run-yolo" style="padding: 13px 24px; font-size: 0.88rem; font-weight: 700;">
+                <i class="fa-solid fa-brain text-green"></i> 2. Run YOLO Model Detection
+              </button>
+            </div>
+            
+            <!-- YOLO Progress Completion Bar -->
+            <div id="yolo-progress-container" class="glass-panel" style="display: none; width: 100%; max-width: 600px; margin: 16px auto 0; padding: 14px 20px; border-radius: 12px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.35);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.82rem; font-weight: 700;">
+                <span style="color: #38bdf8; display: flex; align-items: center; gap: 8px;">
+                  <i class="fa-solid fa-microchip fa-spin"></i> YOLO Neural Inference in Progress...
+                </span>
+                <span id="yolo-progress-percentage" style="color: #4ade80; font-family: var(--font-mono); font-size: 0.95rem;">0%</span>
+              </div>
+              <div style="height: 8px; width: 100%; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden;">
+                <div id="yolo-progress-fill" style="height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #38bdf8, #22c55e); border-radius: 6px; transition: width 0.25s ease;"></div>
+              </div>
+              <div id="yolo-progress-status-text" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; text-align: center;">Extracting pavement bounding boxes and depth contours...</div>
+            </div>
+
+            <div id="ingestion-status-log" class="data-typing" style="margin-top: 12px; text-align: center;">Awaiting video selection or frame analysis...</div>
+
+          </div>
+        </section>
+
+        <!-- SECTION: 3D DEPTH & PROFILING -->
+        <section id="depth-section" class="content-section">
+          <div class="wireframe-panel glass-panel">
+            <div class="panel-header" style="width: 100%; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="scramble-text" data-original="3D Pothole Depth & Elevation Profiler">3D Pothole Depth & Elevation Profiler</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Photometric gradient depression modeling, 3D mesh topography & asphalt repair volume analysis</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div class="depth-selector-wrapper">
+                  <label for="depth-defect-select" style="font-size: 0.75rem; color: var(--text-muted); margin-right: 6px; font-weight: 600;">ACTIVE DEFECT:</label>
+                  <select id="depth-defect-select" class="depth-defect-dropdown">
+                    <!-- Populated dynamically with detected potholes -->
+                  </select>
+                </div>
+                <button type="button" class="upload-action-btn btn-secondary" id="btn-refresh-depth" style="padding: 7px 14px; font-size: 0.75rem;">
+                  <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                </button>
+                <div class="live-indicator" style="background: rgba(14, 165, 233, 0.15); border-color: #0ea5e9; color: #38bdf8;">
+                  <i class="fa-solid fa-cube"></i> 3D DEPTH ENGINE
+                </div>
+              </div>
+            </div>
+
+            <!-- DEPTH KPI CARDS -->
+            <div class="depth-kpi-grid">
+              <div class="depth-kpi-card glass-panel fade-in-up">
+                <div class="depth-kpi-icon text-red"><i class="fa-solid fa-arrows-up-down"></i></div>
+                <div class="depth-kpi-body">
+                  <span class="depth-kpi-label">MAX CAVITY DEPTH</span>
+                  <div class="depth-kpi-value-row">
+                    <h3 id="kpi-max-depth">--</h3>
+                    <span class="depth-kpi-unit">cm</span>
+                  </div>
+                  <span id="kpi-depth-severity" class="depth-badge badge-red">Pending Analysis</span>
+                </div>
+              </div>
+
+              <div class="depth-kpi-card glass-panel fade-in-up" style="animation-delay: 0.1s;">
+                <div class="depth-kpi-icon text-amber"><i class="fa-solid fa-vector-square"></i></div>
+                <div class="depth-kpi-body">
+                  <span class="depth-kpi-label">SURFACE AREA & MEAN DIP</span>
+                  <div class="depth-kpi-value-row">
+                    <h3 id="kpi-surface-area">--</h3>
+                    <span class="depth-kpi-unit">cm²</span>
+                  </div>
+                  <span id="kpi-mean-depth-text" class="depth-subtext">Mean Dip: -- cm</span>
+                </div>
+              </div>
+
+              <div class="depth-kpi-card glass-panel fade-in-up" style="animation-delay: 0.2s;">
+                <div class="depth-kpi-icon text-cyan"><i class="fa-solid fa-cube"></i></div>
+                <div class="depth-kpi-body">
+                  <span class="depth-kpi-label">DEFECT CAVITY VOLUME</span>
+                  <div class="depth-kpi-value-row">
+                    <h3 id="kpi-cavity-volume">--</h3>
+                    <span class="depth-kpi-unit">Liters</span>
+                  </div>
+                  <span id="kpi-volume-cm3" class="depth-subtext">-- cm³ total void</span>
+                </div>
+              </div>
+
+              <div class="depth-kpi-card glass-panel fade-in-up" style="animation-delay: 0.3s;">
+                <div class="depth-kpi-icon text-green"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                <div class="depth-kpi-body">
+                  <span class="depth-kpi-label">ASPHALT FILL REQUIRED</span>
+                  <div class="depth-kpi-value-row">
+                    <h3 id="kpi-asphalt-kg">--</h3>
+                    <span class="depth-kpi-unit">kg mix</span>
+                  </div>
+                  <span id="kpi-estimated-cost" class="depth-subtext">Est. Repair: $--</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MAIN DEPTH SPLIT VIEW: 3D MESH VIEWER + HEATMAP INSPECTOR -->
+            <div class="depth-main-split-grid">
+              
+              <!-- LEFT: INTERACTIVE THREE.JS 3D MESH -->
+              <div class="depth-3d-panel glass-panel">
+                <div class="panel-header" style="padding: 10px 14px; margin-bottom: 0;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-cube text-cyan"></i>
+                    <h4 style="font-size: 0.88rem; font-weight: 700; color: #f8fafc;">3D Photo Relief & Depth Model</h4>
+                  </div>
+                  <div class="mesh-control-buttons">
+                    <button type="button" class="mesh-btn" id="btn-toggle-wireframe" title="Toggle Wireframe/Solid Mesh">
+                      <i class="fa-solid fa-border-all"></i> Wireframe
+                    </button>
+                    <button type="button" class="mesh-btn" id="btn-toggle-autorotate" title="Toggle Auto Rotation">
+                      <i class="fa-solid fa-rotate"></i> Orbit
+                    </button>
+                    <button type="button" class="mesh-btn" id="btn-reset-camera" title="Reset Viewpoint">
+                      <i class="fa-solid fa-arrows-to-dot"></i> Reset
+                    </button>
+                  </div>
+                </div>
+
+                <div class="depth-canvas-viewport-container" id="depth-canvas-container">
+                  <canvas id="depth-3d-canvas"></canvas>
+                  
+                  <!-- 3D HUD OVERLAY -->
+                  <div class="depth-hud-badge top-left">
+                    <i class="fa-solid fa-mouse-pointer"></i> Drag to rotate • Scroll to zoom
+                  </div>
+
+                  <div class="depth-hud-scale-box bottom-left">
+                    <label for="depth-exaggeration-slider" style="font-size: 0.68rem; color: var(--text-muted); font-weight: 600;">Z-SCALE:</label>
+                    <input type="range" id="depth-exaggeration-slider" min="0.5" max="3.0" step="0.1" value="1.4" style="width: 80px; accent-color: #0ea5e9;">
+                    <span id="depth-scale-val" style="font-size: 0.7rem; font-family: var(--font-mono); color: #38bdf8;">1.4x</span>
+                  </div>
+
+                  <!-- 3D COLOR ELEVATION GRADIENT BAR -->
+                  <div class="depth-elevation-legend">
+                    <span class="legend-title">DEPTH ELEVATION</span>
+                    <div class="gradient-bar"></div>
+                    <div class="legend-labels">
+                      <span>0.0cm (Road)</span>
+                      <span id="legend-mid-depth">-3.5cm</span>
+                      <span id="legend-max-depth">-7.0cm (Pit)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: RGB EVIDENCE & TURBO DEPTH HEATMAP -->
+              <div class="depth-visual-evidence-panel glass-panel">
+                <div class="panel-header" style="padding: 10px 14px; margin-bottom: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-layer-group text-amber"></i>
+                    <h4 style="font-size: 0.88rem; font-weight: 700; color: #f8fafc;">Optical Defect Crop vs Turbo Heatmap</h4>
+                  </div>
+                  <span id="depth-evidence-tag" style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">--</span>
+                </div>
+
+                <div class="evidence-comparison-split">
+                  <!-- Original RGB Crop -->
+                  <div class="evidence-box">
+                    <div class="evidence-box-header">
+                      <span><i class="fa-solid fa-camera"></i> Optical Defect Crop</span>
+                    </div>
+                    <div class="evidence-img-wrapper">
+                      <img id="depth-rgb-img" src="" alt="RGB Crop" />
+                      <div id="depth-rgb-placeholder" class="evidence-placeholder">
+                        <i class="fa-solid fa-image"></i>
+                        <span>Optical Frame Crop</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Colorized Turbo Depth Heatmap -->
+                  <div class="evidence-box">
+                    <div class="evidence-box-header">
+                      <span><i class="fa-solid fa-fire-flame-curved text-amber"></i> Turbo Heatmap + Iso-Contours</span>
+                    </div>
+                    <div class="evidence-img-wrapper">
+                      <img id="depth-heatmap-img" src="" alt="Turbo Depth Heatmap" />
+                      <div id="depth-heatmap-placeholder" class="evidence-placeholder">
+                        <i class="fa-solid fa-chart-area"></i>
+                        <span>Turbo Depth Map</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="depth-defect-meta-box">
+                  <div class="meta-row">
+                    <span class="meta-title">Target Defect:</span>
+                    <strong id="depth-meta-class" style="color: #f8fafc;">Severe Pothole</strong>
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-title">GPS Coordinates:</span>
+                    <span id="depth-meta-coords" style="font-family: var(--font-mono); color: #38bdf8;">22.5724, 88.3636</span>
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-title">Road Location:</span>
+                    <span id="depth-meta-address" style="color: #cbd5e1;">Central Avenue, Zone A</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BOTTOM ROW: CROSS-SECTION PROFILE + ASPHALT REPAIR CALCULATOR -->
+            <div class="depth-bottom-split-grid" style="margin-top: 20px;">
+              
+              <!-- LEFT: TRANSECT CROSS SECTION ELEVATION CHART -->
+              <div class="cross-section-panel glass-panel">
+                <div class="panel-header" style="padding: 10px 14px; margin-bottom: 6px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-chart-line text-cyan"></i>
+                    <h4 style="font-size: 0.88rem; font-weight: 700; color: #f8fafc;">Topographic Transect Cross-Section Slice</h4>
+                  </div>
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">Surface (0cm) to Pit Bed</span>
+                </div>
+                <div class="canvas-wrapper" style="height: 220px; position: relative;">
+                  <canvas id="depthCrossSectionChart"></canvas>
+                </div>
+              </div>
+
+              <!-- RIGHT: ASPHALT REPAIR & MATERIAL CALCULATOR WIDGET -->
+              <div class="asphalt-calculator-panel glass-panel">
+                <div class="panel-header" style="padding: 10px 14px; margin-bottom: 12px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-calculator text-green"></i>
+                    <h4 style="font-size: 0.88rem; font-weight: 700; color: #f8fafc;">Pothole Asphalt Repair Calculator</h4>
+                  </div>
+                  <span class="badge" style="background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #4ade80; font-size: 0.65rem; padding: 2px 8px;">SMART TENDER</span>
+                </div>
+
+                <div class="calc-controls-grid">
+                  <div class="calc-input-group">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">
+                      <span>Mix Density (g/cm³):</span>
+                      <strong id="calc-density-val" style="color: #f8fafc;">2.35</strong>
+                    </div>
+                    <input type="range" id="calc-density-slider" min="2.10" max="2.60" step="0.05" value="2.35" style="width: 100%; accent-color: #22c55e;">
+                  </div>
+
+                  <div class="calc-input-group">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">
+                      <span>Compaction Factor:</span>
+                      <strong id="calc-compaction-val" style="color: #f8fafc;">1.15</strong>
+                    </div>
+                    <input type="range" id="calc-compaction-slider" min="1.05" max="1.35" step="0.05" value="1.15" style="width: 100%; accent-color: #22c55e;">
+                  </div>
+
+                  <div class="calc-input-group">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">
+                      <span>Asphalt Price (₹/Tonne):</span>
+                      <strong id="calc-price-val" style="color: #f8fafc;">₹9,500</strong>
+                    </div>
+                    <input type="range" id="calc-price-slider" min="5000" max="25000" step="500" value="9500" style="width: 100%; accent-color: #22c55e;">
+                  </div>
+
+                  <div class="calc-input-group">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">
+                      <span>Labor Rate (₹/Hr):</span>
+                      <strong id="calc-labor-val" style="color: #f8fafc;">₹450</strong>
+                    </div>
+                    <input type="range" id="calc-labor-slider" min="200" max="1500" step="50" value="450" style="width: 100%; accent-color: #22c55e;">
+                  </div>
+                </div>
+
+                <!-- Calculator Output Totals Summary -->
+                <div class="calc-summary-card">
+                  <div class="summary-metric">
+                    <span class="summary-label">Batch Asphalt Mass:</span>
+                    <strong id="calc-summary-mass" style="color: #4ade80; font-family: var(--font-mono);">11.57 kg</strong>
+                  </div>
+                  <div class="summary-metric">
+                    <span class="summary-label">Material Cost:</span>
+                    <strong id="calc-summary-mat-cost" style="color: #38bdf8; font-family: var(--font-mono);">₹110.00</strong>
+                  </div>
+                  <div class="summary-metric">
+                    <span class="summary-label">Labor & Dispatch:</span>
+                    <strong id="calc-summary-labor-cost" style="color: #fbbf24; font-family: var(--font-mono);">₹1,950.00</strong>
+                  </div>
+                  <div class="summary-metric total">
+                    <span class="summary-label" style="font-weight: 700; color: #f8fafc;">Total Repair Order:</span>
+                    <strong id="calc-summary-total-cost" style="color: #22c55e; font-size: 1.15rem; font-family: var(--font-mono);">₹2,060.00</strong>
+                  </div>
+                </div>
+
+                <div style="margin-top: 14px; display: flex; gap: 10px;">
+                  <button type="button" class="upload-action-btn btn-glow-green" id="btn-dispatch-repair-tender" style="flex: 1; padding: 9px; font-size: 0.78rem;">
+                    <i class="fa-solid fa-file-signature"></i> Create Repair Tender Order
+                  </button>
+                  <button type="button" class="upload-action-btn btn-secondary" onclick="document.querySelector('.nav-btn[data-target=\'map-section\']').click()" style="padding: 9px 14px; font-size: 0.78rem;">
+                    <i class="fa-solid fa-map-location-dot"></i> Map
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: REPAIR CONTRACTS -->
+        <section id="tenders-section" class="content-section">
+          <div class="wireframe-panel glass-panel">
+            <div class="panel-header" style="width: 100%;">
+              <div>
+                <h3 class="scramble-text" data-original="Automated Repair Contracts & Tender Dispatch">Automated Repair Contracts & Tender Dispatch</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Smart contract generation grouping high-risk defects for municipal action</p>
+              </div>
+              <div class="live-indicator"><i class="fa-solid fa-file-contract"></i> AUTOMATED CONTRACTS</div>
+            </div>
+
+            <!-- CONTRACT & DISPATCH STATS SUMMARY BAR -->
+            <div id="contracts-summary-bar" style="display: flex; gap: 12px; margin-top: 14px; margin-bottom: 14px; font-size: 0.78rem; font-family: var(--font-mono); flex-wrap: wrap; align-items: center;">
+              <span style="background: rgba(14,165,233,0.15); border: 1px solid #0ea5e9; color: #38bdf8; padding: 5px 12px; border-radius: 6px; font-weight: 600;">
+                <i class="fa-solid fa-file-contract"></i> Total Tenders: <strong id="cnt-total-contracts" style="color: #fff;">0</strong>
+              </span>
+              <span style="background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #4ade80; padding: 5px 12px; border-radius: 6px; font-weight: 600;">
+                <i class="fa-solid fa-check-double"></i> Dispatched Orders: <strong id="cnt-dispatched-contracts" style="color: #fff;">0</strong>
+              </span>
+              <span style="background: rgba(245,158,11,0.15); border: 1px solid #f59e0b; color: #fcd34d; padding: 5px 12px; border-radius: 6px; font-weight: 600;">
+                <i class="fa-solid fa-clock"></i> Pending Dispatch: <strong id="cnt-pending-contracts" style="color: #fff;">0</strong>
+              </span>
+              <button type="button" id="btn-clear-contracts" style="margin-left: auto; background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #f87171; padding: 5px 12px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; font-family: var(--font-mono); cursor: pointer; transition: all 0.2s;">
+                <i class="fa-solid fa-trash-can"></i> Clear All Contracts
+              </button>
+            </div>
+
+            <div id="contracts-grid-container" class="contracts-grid">
+              <div class="data-typing">Loading repair contracts...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: QUALITY CHECK (BAD FRAME vs EDITED/ENHANCED FRAME) -->
+        <section id="audit-section" class="content-section">
+          <div class="wireframe-panel glass-panel">
+            <div class="panel-header" style="width: 100%; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="scramble-text" data-original="Pavement Optical Quality & Restoration Inspector">Pavement Optical Quality & Restoration Inspector</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Automated detection of degraded/blurred frames alongside AI contrast enhancement (CLAHE + Unsharp Masking)</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <label for="quality-frame-select" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">SELECT FRAME:</label>
+                  <select id="quality-frame-select" style="background: rgba(15,23,42,0.9); border: 1px solid var(--glass-border); color: #38bdf8; padding: 6px 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.8rem; cursor: pointer;">
+                    <option value="">Loading frame diagnostics...</option>
+                  </select>
+                </div>
+                <button type="button" class="upload-action-btn btn-secondary" id="btn-refresh-quality" style="padding: 6px 12px; font-size: 0.75rem;">
+                  <i class="fa-solid fa-arrows-rotate"></i> Refresh Frames
+                </button>
+              </div>
+            </div>
+
+            <!-- QUALITY DIAGNOSTIC KPI STAT CARDS -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px;">
+              <div class="glass-panel" style="padding: 14px 18px; border-radius: 12px; background: rgba(15,23,42,0.7); border: 1px solid rgba(239,68,68,0.25);">
+                <div style="font-size: 0.7rem; color: #fca5a5; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                  <i class="fa-solid fa-triangle-exclamation"></i> Optical Degradation
+                </div>
+                <div id="qc-defect-label" style="font-size: 0.95rem; font-weight: 800; color: #f87171; margin-top: 4px;">Motion Blur & Low Contrast</div>
+                <span id="qc-status-badge" class="badge" style="background: rgba(239,68,68,0.2); border: 1px solid #ef4444; color: #fca5a5; font-size: 0.65rem; margin-top: 4px; display: inline-block;">Degraded Frame</span>
+              </div>
+
+              <div class="glass-panel" style="padding: 14px 18px; border-radius: 12px; background: rgba(15,23,42,0.7); border: 1px solid rgba(56,189,248,0.25);">
+                <div style="font-size: 0.7rem; color: #7dd3fc; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                  <i class="fa-solid fa-gauge"></i> Blur Variance Score
+                </div>
+                <div id="qc-blur-score" style="font-size: 1.4rem; font-weight: 800; color: #38bdf8; font-family: var(--font-mono); margin-top: 2px;">84.5</div>
+                <span style="font-size: 0.7rem; color: var(--text-muted);">Threshold &gt; 110 for pristine road</span>
+              </div>
+
+              <div class="glass-panel" style="padding: 14px 18px; border-radius: 12px; background: rgba(15,23,42,0.7); border: 1px solid rgba(245,158,11,0.25);">
+                <div style="font-size: 0.7rem; color: #fde68a; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                  <i class="fa-solid fa-sun"></i> Pavement Luminance
+                </div>
+                <div id="qc-brightness-score" style="font-size: 1.4rem; font-weight: 800; color: #fbbf24; font-family: var(--font-mono); margin-top: 2px;">92.0 cd</div>
+                <span style="font-size: 0.7rem; color: var(--text-muted);">Dynamic histogram normalization</span>
+              </div>
+
+              <div class="glass-panel" style="padding: 14px 18px; border-radius: 12px; background: rgba(15,23,42,0.7); border: 1px solid rgba(34,197,94,0.25);">
+                <div style="font-size: 0.7rem; color: #86efac; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> AI Restoration Quality
+                </div>
+                <div id="qc-quality-score" style="font-size: 1.4rem; font-weight: 800; color: #4ade80; font-family: var(--font-mono); margin-top: 2px;">94.8%</div>
+                <span style="font-size: 0.7rem; color: var(--text-muted);">Pavement edge clarity restored</span>
+              </div>
+            </div>
+
+            <!-- SIDE BY SIDE INTERACTIVE COMPARISON: BAD FRAME vs EDITED/ENHANCED FRAME -->
+            <div class="glass-panel" style="padding: 20px; border-radius: 16px; background: rgba(15,23,42,0.85); border: 1px solid var(--glass-border);">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;" id="qc-comparison-grid">
+                <!-- LEFT: ORIGINAL BAD/DEGRADED FRAME -->
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px;">
+                    <span style="font-size: 0.8rem; font-weight: 800; color: #f87171; display: flex; align-items: center; gap: 6px;">
+                      <i class="fa-solid fa-camera-slash"></i> 1. Original Unprocessed / Degraded Frame
+                    </span>
+                    <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">RAW FOOTAGE</span>
+                  </div>
+                  <div style="height: 320px; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; position: relative;">
+                    <img id="qc-orig-img" src="" alt="Original Degraded Frame" style="width: 100%; height: 100%; object-fit: contain; display: none;" />
+                    <div id="qc-orig-placeholder" style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">
+                      <i class="fa-solid fa-image" style="font-size: 2.2rem; opacity: 0.3; display: block; margin-bottom: 8px;"></i>
+                      Awaiting video frame extraction...
+                    </div>
+                    <span style="position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.8); color: #f87171; font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid #ef4444;">
+                      ORIGINAL BAD FRAME
+                    </span>
+                  </div>
+                </div>
+
+                <!-- RIGHT: RESTORED & ENHANCED FRAME -->
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px;">
+                    <span style="font-size: 0.8rem; font-weight: 800; color: #4ade80; display: flex; align-items: center; gap: 6px;">
+                      <i class="fa-solid fa-wand-magic-sparkles"></i> 2. AI-Restored & Edited Frame
+                    </span>
+                    <span style="font-size: 0.7rem; color: #4ade80; font-family: var(--font-mono); font-weight: 700;">CLAHE + UNSHARP FILTER</span>
+                  </div>
+                  <div style="height: 320px; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid rgba(34,197,94,0.3); display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 0 20px rgba(34,197,94,0.1);">
+                    <img id="qc-enh-img" src="" alt="Enhanced Frame" style="width: 100%; height: 100%; object-fit: contain; display: none;" />
+                    <div id="qc-enh-placeholder" style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">
+                      <i class="fa-solid fa-microchip" style="font-size: 2.2rem; opacity: 0.3; display: block; margin-bottom: 8px;"></i>
+                      Enhanced frame will render here...
+                    </div>
+                    <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.85); color: #4ade80; font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid #22c55e;">
+                      RESTORED HIGH CONTRAST
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Enhancement Highlights & Details -->
+              <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <span class="badge" style="background: rgba(14,165,233,0.15); border: 1px solid #0ea5e9; color: #38bdf8; font-size: 0.7rem; padding: 4px 10px;">
+                    <i class="fa-solid fa-sliders"></i> CLAHE 2.0x Dynamic Contrast
+                  </span>
+                  <span class="badge" style="background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #4ade80; font-size: 0.7rem; padding: 4px 10px;">
+                    <i class="fa-solid fa-crosshairs"></i> Gaussian Unsharp Pavement Edge Filter
+                  </span>
+                  <span class="badge" style="background: rgba(245,158,11,0.15); border: 1px solid #f59e0b; color: #fbbf24; font-size: 0.7rem; padding: 4px 10px;">
+                    <i class="fa-solid fa-brush"></i> Noise Suppression & Histogram Equalization
+                  </span>
+                </div>
+                <button type="button" class="upload-action-btn btn-glow-green" onclick="document.querySelector('.nav-btn[data-target=\'telemetry-section\']').click()" style="padding: 8px 18px; font-size: 0.78rem;">
+                  <i class="fa-solid fa-video"></i> Scan Dashcam Video
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FLOATING AI VOICE AGENT WIDGET -->
+  <!-- ========================================== -->
+  <div class="voice-agent-wrapper">
+    <!-- Floating Orb Button -->
+    <button type="button" id="voice-agent-orb" class="voice-agent-orb" title="Activate RoadSense AI Voice Agent">
+      <div class="orb-waves"></div>
+      <div class="orb-core">
+        <i class="fa-solid fa-microphone"></i>
+      </div>
+      <span class="orb-label">AI VOICE</span>
+    </button>
+
+    <!-- Expandable Voice Panel HUD -->
+    <div id="voice-agent-panel" class="voice-agent-panel glass-panel">
+      <!-- Panel Header -->
+      <div class="voice-panel-header">
+        <div class="voice-header-title">
+          <div class="ai-status-pulse"></div>
+          <div>
+            <h4>ROADSENSE VOICE AGENT</h4>
+            <span id="voice-status-label" class="voice-status text-muted">VOICE AGENT IDLE</span>
+          </div>
+        </div>
+        <div class="voice-header-actions">
+          <button type="button" id="voice-mute-btn" class="voice-icon-btn" title="Toggle Voice Output (TTS)">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+          <button type="button" id="close-voice-panel" class="voice-icon-btn" title="Close Panel">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Audio Visualizer Canvas -->
+      <div class="voice-visualizer-box">
+        <canvas id="voice-visualizer-canvas" height="36"></canvas>
+      </div>
+
+      <!-- Quick Command Chips -->
+      <div class="voice-chips-scroll">
+        <button type="button" class="voice-chip" data-query="Open Live Camera Feed"><i class="fa-solid fa-video"></i> Live Camera Feed</button>
+        <button type="button" class="voice-chip" data-query="Start Live Camera"><i class="fa-solid fa-play"></i> Start Camera</button>
+        <button type="button" class="voice-chip" data-query="Show 3D Depth & Profiling"><i class="fa-solid fa-cube"></i> 3D Depth</button>
+        <button type="button" class="voice-chip" data-query="Show 3D Road Map"><i class="fa-solid fa-map-location-dot"></i> 3D Map</button>
+        <button type="button" class="voice-chip" data-query="Filter High Risk Hazards"><i class="fa-solid fa-triangle-exclamation"></i> High Risk</button>
+        <button type="button" class="voice-chip" data-query="Show Quality Check"><i class="fa-solid fa-clipboard-check"></i> Quality Check</button>
+        <button type="button" class="voice-chip" data-query="Show Repair Contracts"><i class="fa-solid fa-file-contract"></i> Contracts</button>
+      </div>
+
+      <!-- Transcript Conversation Log -->
+      <div id="voice-transcript-list" class="voice-transcript-list">
+        <!-- Spoken messages dynamically added here -->
+      </div>
+
+      <!-- Footer Control & Text Fallback Input -->
+      <div class="voice-panel-footer">
+        <button type="button" id="voice-mic-btn" class="voice-mic-trigger" title="Speak via Microphone">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        <div class="voice-input-wrapper">
+          <input type="text" id="voice-text-input" placeholder="Type command or question..." />
+          <button type="button" id="voice-send-btn" class="voice-send-trigger" title="Send Query">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUNICIPAL ROAD AUTHORITY NOTIFICATION MODAL -->
+  <div id="notify-authority-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
+    <div class="glass-panel" style="background: #0f172a; border: 1px solid rgba(14,165,233,0.3); border-radius: 12px; max-width: 540px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.8); position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="fa-solid fa-bullhorn text-amber" style="font-size: 1.3rem;"></i>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #f8fafc; margin: 0;">Notify Road Maintenance Authority</h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Dispatch official road diagnostic alert & repair work order</span>
+          </div>
+        </div>
+        <button type="button" id="btn-close-notify-modal" style="background: transparent; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="notify-authority-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div>
+          <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 4px;">RECIPIENT AUTHORITY EMAIL</label>
+          <input type="email" id="notify-authority-email" required placeholder="engineer@highways.gov.in" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 10px; color: #f8fafc; font-size: 0.85rem;" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 4px;">RESPONSIBLE AUTHORITY / DIVISION</label>
+            <input type="text" id="notify-authority-org" value="National Highway & Municipal Roads Authority" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 10px; color: #f8fafc; font-size: 0.82rem;" />
+          </div>
+          <div>
+            <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 4px;">DISPATCH PRIORITY</label>
+            <select id="notify-authority-priority" style="width: 100%; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 10px; color: #f8fafc; font-size: 0.82rem;">
+              <option value="Urgent Dispatch">🚨 Urgent Emergency Dispatch</option>
+              <option value="High Priority" selected>⚡ High Priority Maintenance</option>
+              <option value="Standard Scheduled">📅 Standard Scheduled Batch</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 4px;">FIELD NOTES & DIRECTIVES</label>
+          <textarea id="notify-authority-notes" rows="3" placeholder="AI telemetry identified critical road distress requiring urgent patching..." style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 10px; color: #f8fafc; font-size: 0.82rem; resize: none;"></textarea>
+        </div>
+
+        <label style="display: flex; align-items: flex-start; gap: 9px; color: #cbd5e1; font-size: 0.78rem; line-height: 1.4; cursor: pointer;">
+          <input type="checkbox" id="notify-authority-consent" required style="margin-top: 3px; accent-color: #22c55e;" />
+          <span>I consent to sending this road-risk report and repair request to the responsible authority.</span>
+        </label>
+
+        <div id="notify-status-msg" style="display: none; font-size: 0.8rem; padding: 8px 12px; border-radius: 6px;"></div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+          <button type="button" id="btn-cancel-notify-modal" class="upload-action-btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem;">Cancel</button>
+          <button type="submit" id="btn-submit-notify-authority" class="upload-action-btn btn-glow-green" style="padding: 8px 18px; font-size: 0.8rem;">
+            <i class="fa-solid fa-paper-plane"></i> Dispatch Road Alert Notice
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/dashboard.js?v=map2"></script>
+  <script src="../js/voice-agent.js?v=voice1"></script>
+</body>
+</html>

@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     strengthBar.style.backgroundColor = colors[score];
   });
 
-  sendOtpBtn.addEventListener('click', () => {
+  sendOtpBtn.addEventListener('click', async () => {
     const emailVal = emailInput.value.trim().toLowerCase();
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
 
@@ -166,10 +166,31 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    otpSection.style.display = 'block';
-    sendOtpBtn.textContent = 'Resend';
-    otpInputs[0].focus();
-    startOtpCountdown();
+    sendOtpBtn.disabled = true;
+    sendOtpBtn.textContent = 'Sending...';
+
+    try {
+      const response = await fetch('/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailVal })
+      });
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.detail || 'Unable to send OTP');
+      }
+
+      otpSection.style.display = 'block';
+      sendOtpBtn.textContent = 'Resend';
+      otpInputs[0].focus();
+      startOtpCountdown();
+    } catch (error) {
+      sendOtpBtn.textContent = 'Send OTP';
+      otpTimer.textContent = error.message;
+    } finally {
+      sendOtpBtn.disabled = false;
+    }
   });
 
   function startOtpCountdown() {
@@ -202,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  verifyOtpBtn.addEventListener('click', () => {
+  verifyOtpBtn.addEventListener('click', async () => {
     let otpCode = '';
     otpInputs.forEach(input => otpCode += input.value);
 
@@ -217,13 +238,34 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    isEmailVerified = true;
-    verifyOtpBtn.textContent = 'Verified ✓';
-    verifyOtpBtn.style.background = 'var(--success)';
-    otpSection.style.opacity = '0.85';
-    otpInputs.forEach(inp => inp.disabled = true);
-    clearInterval(countdownInterval);
-    otpTimer.textContent = 'Email successfully authenticated.';
+    verifyOtpBtn.disabled = true;
+    verifyOtpBtn.textContent = 'Checking...';
+
+    try {
+      const response = await fetch('/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailInput.value.trim().toLowerCase(), otp: otpCode })
+      });
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.detail || 'OTP verification failed');
+      }
+
+      isEmailVerified = true;
+      verifyOtpBtn.textContent = 'Verified ✓';
+      verifyOtpBtn.style.background = 'var(--success)';
+      otpSection.style.opacity = '0.85';
+      otpInputs.forEach(inp => inp.disabled = true);
+      clearInterval(countdownInterval);
+      otpTimer.textContent = 'Email successfully authenticated.';
+    } catch (error) {
+      verifyOtpBtn.textContent = 'Verify Code';
+      otpTimer.textContent = error.message;
+    } finally {
+      verifyOtpBtn.disabled = isEmailVerified;
+    }
   });
 
   tiltCard.addEventListener('mousemove', (e) => {
@@ -255,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => element.classList.remove('shake'), 400);
   }
 
-  registerBtn.addEventListener('click', () => {
+  registerBtn.addEventListener('click', async () => {
     const fullName = fullNameInput.value;
     const emailVal = emailInput.value;
     const pwdVal = passwordInput.value;
@@ -275,6 +317,35 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    registerBtn.disabled = true;
+    registerBtn.querySelector('.btn-text').textContent = 'SAVING PROFILE...';
+
+    try {
+      const response = await fetch('/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ full_name: fullName, email: emailVal, password: pwdVal })
+      });
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.detail || 'Registration failed');
+      }
+
+      const regData = await response.json();
+      const userPayload = JSON.stringify({
+        name: (regData.user && regData.user.name) ? regData.user.name : fullName,
+        email: emailVal
+      });
+      localStorage.setItem('roadsense_user', userPayload);
+      sessionStorage.setItem('roadsense_user', userPayload);
+    } catch (error) {
+      registerBtn.disabled = false;
+      registerBtn.querySelector('.btn-text').textContent = 'INITIALIZE SYSTEM';
+      otpTimer.textContent = error.message;
+      return;
+    }
+
     sentinelHead.parentElement.classList.add('secure-mode');
     visor.classList.add('visor-success');
     sentinelHead.style.boxShadow = '0 0 80px var(--primary-light), inset 0 -5px 15px rgba(0,0,0,0.5)';
@@ -288,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
         pageBody.classList.add('page-exit');
         
         setTimeout(() => {
-          window.location.href = 'dashboard.html';
+          window.location.href = 'login.html';
         }, 650);
       }, 600);
     }, 800);

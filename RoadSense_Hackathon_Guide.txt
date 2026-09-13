@@ -1,0 +1,664 @@
+ROADSense AI - SIMPLE HACKATHON GUIDE
+======================================
+
+This file explains the whole project in very simple language first, and then gives
+technical details and likely judge questions.
+
+======================================================================
+1. ONE-SENTENCE EXPLANATION
+======================================================================
+
+RoadSense AI watches road pictures or dashcam video, finds potholes and cracks,
+marks where they are on a map, estimates how deep and expensive they are to fix,
+and prepares a repair order for the road authority.
+
+A very simple way to say it:
+
+"RoadSense is like a smart road doctor. A camera shows it the road. The AI finds
+the road damage. GPS tells it where the damage is. The depth tool estimates how
+much repair material is needed. The dashboard shows everything in one place."
+
+======================================================================
+2. THE PROBLEM
+======================================================================
+
+Road inspections are often:
+
+- Slow because a person must inspect many roads.
+- Expensive because inspection teams need vehicles and time.
+- Inconsistent because different people may judge the same road differently.
+- Difficult to track because a damage report may not include an exact location.
+- Difficult to act on because finding damage is separate from creating a repair job.
+
+RoadSense connects inspection, location, measurement, cost estimation, and
+repair dispatch in one system.
+
+======================================================================
+3. WHAT THE PROJECT DOES
+======================================================================
+
+The system can:
+
+1. Accept dashcam video or a live camera feed.
+2. Extract still images from a video.
+3. Check whether the images are clear enough.
+4. Improve poor images using computer vision filters.
+5. Use a trained YOLO model to find potholes and cracks.
+6. Give every detection a confidence value.
+7. Attach GPS coordinates and a road address to detected damage.
+8. Show the damage on a map.
+9. Estimate depth, surface area, volume, and asphalt required.
+10. Display the estimated road damage in a simple 3D model.
+11. Calculate a repair cost.
+12. Create real repair dispatch orders from real detections.
+13. Store damage and dispatch data in a database.
+14. Prepare an email to the responsible authority.
+15. Ask the user for consent before sending that email.
+16. Attach damaged road photos and include the road location in the email.
+17. Provide a voice assistant for navigation and project questions.
+
+======================================================================
+4. HOW THE SYSTEM WORKS - CHILD-SIMPLE VERSION
+======================================================================
+
+Imagine a toy car with a camera driving on a road.
+
+Step 1 - See the road
+The camera records the road. The system can also use a saved video.
+
+Step 2 - Pick pictures
+The video is split into many small pictures called frames.
+
+Step 3 - Clean the pictures
+Very blurry or dark pictures may be improved. This helps the detector see the road.
+
+Step 4 - Find damage
+The YOLO model looks at each picture. It draws a box around a pothole or crack.
+
+Step 5 - Find the place
+GPS gives latitude and longitude. The system can also show a readable road address.
+
+Step 6 - Measure the damage
+The depth tool studies light and dark areas in the image and estimates the shape
+and depth of the damaged area.
+
+Step 7 - Decide the danger
+The project combines the number of defects, their type, their depth, and their
+severity to calculate a road condition score.
+
+Step 8 - Plan the repair
+The system estimates asphalt quantity, labor cost, and repair cost.
+
+Step 9 - Show the answer
+The dashboard shows maps, pictures, charts, score, 3D view, and repair orders.
+
+Step 10 - Contact the authority
+The user can review the report and must give consent before an email is sent.
+
+======================================================================
+5. MAIN TECHNOLOGIES
+======================================================================
+
+Frontend:
+- HTML: page structure.
+- CSS: colors, layout, responsive design, animations.
+- JavaScript: buttons, dashboard updates, camera controls, charts, maps, and API calls.
+- Leaflet: map display.
+- Three.js: interactive 3D road/depth model.
+- Chart.js: charts.
+
+Backend:
+- Python.
+- FastAPI: web server and API endpoints.
+- Uvicorn: runs the FastAPI server.
+- OpenCV: reads images, improves frames, creates heatmaps, and calculates image features.
+- Ultralytics YOLO: detects potholes and cracks.
+- Pydantic: checks request data.
+- SMTP: sends authority email when configured.
+
+Storage:
+- Supabase PostgreSQL is the main cloud database when its settings exist.
+- SQLite is used as a local fallback if the PostgreSQL connection is unavailable.
+- CSV stores GPS points used by the local GPS reader.
+- Uploaded videos, frames, annotated images, crops, and heatmaps are stored in backend/uploads.
+
+Optional AI:
+- Gemini can provide capture advice and natural-language help when its API key exists.
+- The main road detection still depends on the trained YOLO model.
+
+======================================================================
+6. IMPORTANT PROJECT FILES
+======================================================================
+
+backend/app/main.py
+This is the main server. It serves the pages, receives files, calls YOLO,
+reads and writes database records, creates dispatch orders, and sends emails.
+
+backend/app/agent/agent.py
+This loads the YOLO model, detects road damage, calculates analysis scores,
+provides optional Gemini advice, and processes voice/text questions.
+
+backend/app/agent/tools.py
+This extracts video frames, checks frame quality, and improves poor frames.
+CLAHE improves local contrast. Unsharp masking makes edges clearer.
+
+backend/app/agent/depth_analyzer.py
+This creates an image-based depth estimate, heatmap, cross-section, 3D grid,
+volume estimate, and asphalt estimate.
+
+backend/app/gps/gps_reader.py
+This reads and writes GPS CSV data and finds the closest GPS point to a video time.
+
+backend/app/weights/best.pt
+This is the trained YOLO weight file used to recognize road defects.
+
+frontend/html/dashboard.html
+This contains the dashboard sections and controls.
+
+frontend/js/dashboard.js
+This controls the dashboard, API calls, map, live camera, 3D model, calculator,
+contracts, score cards, and authority notification form.
+
+frontend/js/voice-agent.js
+This controls the voice panel, text questions, speech output, and navigation commands.
+
+frontend/css/dashboard.css
+This styles the command dashboard.
+
+backend/uploads
+This stores uploaded videos, extracted frames, enhanced frames, annotated frames,
+depth crops, and heatmaps.
+
+======================================================================
+7. DASHBOARD SECTIONS
+======================================================================
+
+A. Overview
+Shows:
+- Total damages.
+- Damage level percentage.
+- Ready repair contracts.
+- Road condition score and grade.
+- Recent damage evidence.
+- Summary charts.
+
+The total damage and damage level start at zero. They update only after YOLO has
+actually detected damage.
+
+B. 3D Road Map
+Shows GPS route, road position, and damage markers. A marker can be opened to
+inspect a defect.
+
+C. Live Camera and Data Ingestion
+Allows video upload, frame extraction, GPS upload, and live camera scanning.
+YOLO can inspect live frames and record new detected defects.
+
+D. 3D Depth and Profiling
+Shows:
+- Damage selection.
+- Damage image and heatmap.
+- Estimated maximum depth.
+- Surface area and mean dip.
+- Cavity volume.
+- Asphalt quantity.
+- A simple interactive 3D model.
+- Wireframe, Orbit, and Reset controls.
+- Asphalt repair calculator.
+
+E. Repair Contracts
+Shows only real dispatch orders created after detection. The old sample/default
+contracts were removed. Orders can be dispatched and their status is saved.
+
+F. Quality Check
+Shows original poor frames beside enhanced frames. This explains how the system
+tries to improve difficult camera input before detection.
+
+G. Voice Agent
+The user can type or speak questions such as:
+- Open the map.
+- Explain depth analysis.
+- Start the camera.
+- Show repair contracts.
+- What is the road condition score?
+
+======================================================================
+8. FULL DATA FLOW
+======================================================================
+
+Video or camera
+    -> frame extraction
+    -> quality check
+    -> optional frame enhancement
+    -> YOLO detection
+    -> damage record with class, confidence, box, GPS, image, and severity
+    -> database storage
+    -> map, dashboard, charts, and 3D profile
+    -> repair material and cost calculation
+    -> real dispatch order
+    -> user consent
+    -> authority email with location and photos
+
+The important idea is that one detected defect can be followed from its picture
+to its location, measurement, cost, and repair action.
+
+======================================================================
+9. YOLO EXPLANATION FOR THE HACKATHON
+======================================================================
+
+YOLO means "You Only Look Once." It is a computer vision model that can look at
+an image and quickly say:
+
+- What object or defect it sees.
+- Where that defect is using a bounding box.
+- How confident it is.
+
+In this project, the trained model is in backend/app/weights/best.pt.
+The system uses the model for potholes, cracks, and other trained road classes.
+
+A confidence score is not the same as road danger. Confidence means how sure the
+model is that it recognized something. Road danger is calculated separately from
+the defect type, count, and depth.
+
+======================================================================
+10. IMAGE QUALITY AND ENHANCEMENT
+======================================================================
+
+A camera may produce blurry, dark, or low-contrast frames.
+
+The quality checker looks at image properties such as blur and brightness.
+Poor frames may be enhanced using:
+
+- CLAHE: improves local contrast, so details in dark areas are easier to see.
+- Unsharp masking: makes important edges clearer.
+- Color and brightness processing.
+
+The original frame is kept. The enhanced frame is also saved so the result can
+be checked by a human.
+
+This is useful because the model should not be forced to depend on a very poor
+image when a clearer version can be produced.
+
+======================================================================
+11. GPS AND ROAD LOCATION
+======================================================================
+
+GPS points are stored with:
+- Time.
+- Latitude.
+- Longitude.
+- Optional accuracy.
+
+The system can use live browser GPS, an uploaded CSV, or GPS records linked to
+a video route. A detection is assigned a nearby coordinate. The project can
+also reverse-geocode the coordinate into a road or area name.
+
+The authority email includes the available address and coordinates for each
+reported defect.
+
+If no GPS exists, the report says that GPS is unavailable instead of pretending
+that the location is exact.
+
+======================================================================
+12. 3D DEPTH EXPLANATION - BE HONEST ABOUT THIS
+======================================================================
+
+The 3D view is an image-based estimate. It is not a laser scanner and it does
+not create a survey-grade measurement by itself.
+
+The depth tool studies:
+- Dark depressions.
+- Local brightness differences.
+- Morphological black-hat image features.
+- Edge gradients.
+- The shape of the detected crop.
+
+It combines these clues into an estimated depth field. From that field it creates:
+- A depth heatmap.
+- A cross-section line.
+- A 64 by 64 elevation grid.
+- Estimated area, volume, and asphalt mass.
+
+The best hackathon explanation is:
+
+"Our current prototype provides a useful visual and planning estimate from
+ordinary camera footage. For certified engineering measurement, it can later be
+connected to LiDAR, stereo cameras, or calibrated depth sensors."
+
+======================================================================
+13. ROAD SCORE AND DAMAGE LEVEL
+======================================================================
+
+The score is from 0 to 100.
+
+- Higher score means healthier road.
+- Lower score means more dangerous road.
+- Grade A is best.
+- Grade F is critical.
+
+The score considers:
+- Number of defects.
+- Severity such as medium, high, or critical.
+- Whether the defect is a pothole.
+- Estimated depth.
+
+The score is intentionally not based only on the number of detections. One deep
+pothole should be more serious than one shallow crack.
+
+The overview cards remain zero until YOLO detects damage. This prevents old
+stored records from appearing as a new scan before the user runs detection.
+
+The score is a decision-support score. It is not a legal road safety certificate.
+
+======================================================================
+14. REPAIR CALCULATOR
+======================================================================
+
+The calculator uses:
+- Cavity volume in liters.
+- Asphalt density in grams per cubic centimeter.
+- Compaction factor.
+- Asphalt price per tonne.
+- Labor rate per hour.
+
+It estimates:
+- Asphalt mass in kilograms.
+- Material cost.
+- Labor and dispatch cost.
+- Total repair order cost.
+
+The result helps an authority prepare a rough tender. A final government estimate
+would still need a site visit, local rates, taxes, traffic control, and engineering
+approval.
+
+======================================================================
+15. DATABASE AND REAL DISPATCH ORDERS
+======================================================================
+
+The project has database tables for users, road damage, GPS telemetry, and dispatch
+orders.
+
+The dispatch_orders table stores a JSON order payload with:
+- Order ID.
+- Road area.
+- Damage IDs.
+- Estimated cost.
+- Contractor placeholder.
+- Urgency.
+- Status.
+- Creation time.
+- Dispatch time after dispatch.
+
+There are no seeded sample contracts now. The repair contract page starts empty.
+A contract is created only when a real YOLO analysis produces new damage.
+
+This is important to say during judging:
+
+"The dashboard does not show fake ready-made contracts. A dispatch record is
+created from an actual detection and then persisted in the database."
+
+Supabase PostgreSQL is preferred. SQLite is used locally when the cloud database
+cannot be reached, so the application can still be demonstrated offline.
+
+======================================================================
+16. AUTHORITY EMAIL FLOW
+======================================================================
+
+1. A high-risk road analysis can open the authority notification prompt.
+2. The user enters or confirms the authority email.
+3. The user reviews the organization, priority, and notes.
+4. The user must tick the consent checkbox.
+5. The browser sends consent_to_send=true to the backend.
+6. The backend rejects the request if consent is missing.
+7. The email contains score, grade, urgency, damage count, locations, and photos.
+8. SMTP sends the email when email credentials are configured.
+9. If SMTP is not configured, the system creates the report/order but does not
+   claim that an email was actually sent.
+
+Never place a real email password in source code. Use an environment file and an
+app password where required by the email provider.
+
+======================================================================
+17. HOW TO RUN IT
+======================================================================
+
+Requirements:
+- Python 3.10 or newer.
+- A working virtual environment is recommended.
+- YOLO weights at backend/app/weights/best.pt.
+- Optional Supabase settings in backend/.env.
+- Optional email settings in backend/.env.
+- Optional Gemini key in backend/.env.
+
+Install:
+
+    cd backend
+    pip install -r requirements.txt
+
+Run:
+
+    cd backend
+    uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+Open:
+
+    http://127.0.0.1:8000/
+    http://127.0.0.1:8000/signin.html
+    http://127.0.0.1:8000/login.html
+    http://127.0.0.1:8000/dashboard.html
+
+Important environment values may include:
+
+    host=your-postgres-host
+    port=5432
+    database=postgres
+    user=your-database-user
+    password=your-database-password
+    email=sender@gmail.com
+    email_password=sender-app-password
+    GEMINI_API_KEY=your-gemini-key
+
+Do not show passwords or API keys during the hackathon presentation.
+
+======================================================================
+18. BEST HACKATHON DEMO SCRIPT
+======================================================================
+
+1. Start on the landing page.
+   Say: "Road inspections are usually disconnected. We connect detection to
+   action."
+
+2. Open the dashboard.
+   Point to the zero damage cards.
+   Say: "Before a scan, the dashboard does not invent damage. It starts at zero."
+
+3. Open Live Camera and upload a sample video.
+   Say: "The system extracts frames and checks their quality."
+
+4. Run the YOLO analysis.
+   Show a marked pothole or crack.
+   Say: "YOLO gives the defect type, location in the image, and confidence."
+
+5. Show the map.
+   Say: "GPS connects the visual defect to a real place."
+
+6. Open the depth section.
+   Show the crop, heatmap, 3D model, and calculator.
+   Say: "The prototype estimates cavity depth and repair material from the image."
+
+7. Show the score.
+   Say: "The score combines count, severity, pothole type, and estimated depth."
+
+8. Show Repair Contracts.
+   Say: "This order came from the scan. There are no seeded fake contracts."
+
+9. Open notification.
+   Show the location and consent checkbox.
+   Say: "The system asks the operator before sending a report."
+
+10. Explain the email.
+    Show that it includes score, road location, and damaged photos.
+
+11. End with future scope.
+    Mention LiDAR or stereo depth, better calibration, municipal integrations,
+    and field verification.
+
+======================================================================
+19. WHAT IS REAL AND WHAT IS A PROTOTYPE
+======================================================================
+
+Real in the current project:
+- FastAPI API server.
+- YOLO inference using the local weights file.
+- Video frame extraction.
+- Frame quality checks and enhancement.
+- GPS file and live GPS handling.
+- Database persistence with PostgreSQL or SQLite fallback.
+- Real dispatch order persistence.
+- Interactive browser dashboard.
+- Email composition and SMTP sending when configured.
+- User consent guard before notification.
+
+Prototype or estimated:
+- Depth from ordinary RGB images.
+- Exact repair price in a real government tender.
+- Reverse-geocoded address when internet access is unavailable.
+- Contractor assignment.
+- Long-term road deterioration forecasts.
+- Engineering or legal safety certification.
+
+Being clear about this makes the project more trustworthy.
+
+======================================================================
+20. SECURITY AND RELIABILITY POINTS
+======================================================================
+
+- Keep passwords, SMTP credentials, database credentials, and API keys in .env.
+- Do not commit .env to source control.
+- Validate uploaded file types.
+- Keep uploaded file paths inside the project upload directory.
+- Require user consent for authority email.
+- Treat model confidence as an aid, not proof.
+- Keep a human in the approval loop before official dispatch.
+- Use HTTPS and authentication before deploying publicly.
+- Add role-based permissions before allowing many authorities to use it.
+- Add rate limits and file-size limits for a production deployment.
+- Test email delivery with a safe test address before using a real authority address.
+
+======================================================================
+21. LIKELY JUDGE QUESTIONS AND SIMPLE ANSWERS
+======================================================================
+
+Q1. What problem are you solving?
+A. We reduce the time between seeing road damage and preparing a repair action.
+The system detects, locates, measures, prices, and reports damage in one flow.
+
+Q2. Why did you use YOLO?
+A. YOLO is fast and gives both the defect class and its position in an image.
+That makes it suitable for video frames and live camera scanning.
+
+Q3. What does the confidence score mean?
+A. It is the model's confidence that the detected object belongs to a class. It
+is not the same as road danger. Danger also depends on depth, type, and count.
+
+Q4. How do you know where the pothole is?
+A. We connect the frame to the nearest available GPS point or live GPS position.
+The dashboard then displays the coordinates and a readable road address when it
+can be found.
+
+Q5. Is the 3D depth exact?
+A. No. It is an image-based planning estimate. For certified measurements we
+would add LiDAR, stereo cameras, or a calibrated depth sensor.
+
+Q6. How is the road score calculated?
+A. It starts from a healthy-road value and subtracts penalties for each defect,
+severity, pothole type, and depth. The same score logic is used for the analysis
+and the authority summary.
+
+Q7. Why not use only the number of potholes?
+A. Ten shallow cracks and one deep pothole do not have the same risk. The score
+therefore includes severity and depth.
+
+Q8. Does the system send email automatically?
+A. No. It asks the user for consent. The backend also rejects a notification
+request unless consent is included.
+
+Q9. What is stored in the database?
+A. Users, road damage records, GPS telemetry, and real dispatch orders. Photos
+and generated media stay in the uploads storage, while their paths are linked to
+damage records.
+
+Q10. Are the repair contracts fake sample data?
+A. No default contracts remain. A repair order is created from real YOLO-detected
+damage and then saved in dispatch_orders.
+
+Q11. What happens if Supabase is unavailable?
+A. The application falls back to local SQLite so the demo can continue. A
+production version should monitor synchronization and clearly report offline mode.
+
+Q12. What happens if the model is wrong?
+A. The result is shown as decision support. A human reviews the evidence before
+an official dispatch. More labeled local road data and field feedback can improve
+the model.
+
+Q13. Why improve the image before detection?
+A. Dashcam frames may be dark or blurry. Contrast and edge enhancement can make
+small cracks and pothole boundaries easier for the detector to see.
+
+Q14. Can it work at night or in rain?
+A. It can process those frames, but accuracy may drop. More night and rain
+training data, better cameras, and quality thresholds are future improvements.
+
+Q15. How does the calculator help the authority?
+A. It converts the estimated cavity volume into asphalt mass and an approximate
+material and labor cost, giving officials a starting point for a repair order.
+
+Q16. What would you build next?
+A. Calibrated depth sensors, a stronger local dataset, offline synchronization,
+role-based municipal accounts, contractor APIs, work completion photos, and
+before/after repair verification.
+
+Q17. How is this different from a simple pothole detector?
+A. A simple detector stops at a box. RoadSense continues to location, depth
+estimate, cost, dispatch order, consent, and authority communication.
+
+Q18. Where does Gemini fit?
+A. Gemini is optional. It can provide capture advice and natural-language help.
+The core detection and dashboard operation do not depend on Gemini being available.
+
+Q19. What is the strongest innovation?
+A. The complete chain from camera evidence to an actionable repair workflow,
+with a human consent step before official communication.
+
+Q20. What is the main limitation?
+A. RGB-only depth is an estimate. We would validate it against real measurements
+and add calibrated sensors before using it for final engineering certification.
+
+======================================================================
+22. 30-SECOND PITCH
+======================================================================
+
+"RoadSense AI turns ordinary road survey video into an actionable maintenance
+report. It uses YOLO to find potholes and cracks, GPS to locate them, computer
+vision to improve difficult frames, and image-based depth analysis to estimate
+repair material and cost. The dashboard shows the evidence, map, score, 3D view,
+and real database-backed dispatch orders. Before an authority email is sent, the
+operator gives consent, and the email includes the road location and damage
+photos. It is not just detection; it connects detection to repair action."
+
+======================================================================
+23. FINAL PRESENTATION ADVICE
+======================================================================
+
+- Start with the human problem, not the code.
+- Show one complete example from video to email.
+- Explain confidence and danger separately.
+- Say clearly that depth is an estimate.
+- Do not claim the prototype is a certified engineering tool.
+- Show that the database contains real generated orders, not default samples.
+- Mention human consent before sending official communication.
+- Keep one backup video and one backup screenshot in case the camera or network
+  fails during the demo.
+- Never display secret credentials.
+- End with measurable future improvements.
+
+END OF GUIDE

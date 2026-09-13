@@ -1,0 +1,243 @@
+================================================================================
+           ROADSENSE AI — COMPLETE DATABASE KNOWLEDGE & GUIDE
+================================================================================
+
+Welcome! This guide explains the entire database structure for RoadSense AI in simple, easy-to-understand terms. Whether you are a programmer, data analyst, or project teammate, this document will give you a clear understanding of how data is stored, organized, and used in the RoadSense AI platform.
+
+--------------------------------------------------------------------------------
+1. OVERVIEW: WHAT IS ROADSENSE AI & WHY DO WE NEED A DATABASE?
+--------------------------------------------------------------------------------
+RoadSense AI is an intelligent road monitoring platform. It uses dashcams, AI computer vision (YOLO), continuous GPS tracking, and 3D depth analysis to automatically detect road defects (such as potholes and cracks), measure their severity and volume, and send work orders to contractors for road repairs.
+
+The database acts as the central storage ("brain") for:
+  1. Registered Users & Authentication (Who is accessing the app)
+  2. Detected Road Defects (Potholes, cracks, severity, depth, depth heatmaps, asphalt required)
+  3. Live GPS Telemetry (Real-time vehicle location and route tracking)
+  4. Work Orders / Dispatch Orders (Contractor repair tenders and assignments)
+
+--------------------------------------------------------------------------------
+2. DATABASE ARCHITECTURE: DUAL-DATABASE HYBRID SYSTEM
+--------------------------------------------------------------------------------
+RoadSense AI supports a smart dual-database architecture:
+
+  A. Primary Cloud Database: Supabase PostgreSQL
+     - Used when internet connectivity is available.
+     - Allows centralized data sharing across multiple vehicles and municipal teams.
+
+  B. Fallback Local Database: SQLite (roadsense.db)
+     - Stored locally in `backend/app/roadsense.db`.
+     - Used automatically if network/internet is offline so no data is ever lost.
+
+Both databases follow identical table structures!
+
+--------------------------------------------------------------------------------
+3. DETAILED TABLE SCHEMAS & FIELD EXPLANATIONS
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+TABLE 1: `users`
+Purpose: Stores account information for registered users and administrators.
+--------------------------------------------------------------------------------
+Columns:
+  • id           (Type: BIGSERIAL / INTEGER PRIMARY KEY)
+                 Unique numeric ID generated automatically for each user.
+                 Example: 1, 2, 3
+
+  • name         (Type: VARCHAR(255) / TEXT | NOT NULL)
+                 Full name of the user.
+                 Example: "Rounak Sharma"
+
+  • email        (Type: VARCHAR(255) / TEXT | UNIQUE, NOT NULL)
+                 User's unique email address (used for logging in).
+                 Example: "rounak@example.com"
+
+  • password     (Type: VARCHAR(255) / TEXT | NOT NULL)
+                 Hashed and encrypted password for secure authentication.
+                 Example: "$2b$12$K3vQ1..."
+
+  • created_at   (Type: TIMESTAMP WITH TIME ZONE / TIMESTAMP)
+                 Date and time when the user registered.
+                 Example: "2026-09-11 22:30:00+05:30"
+
+--------------------------------------------------------------------------------
+TABLE 2: `road_damages`
+Purpose: The main database table. Stores every detected road defect (pothole/crack),
+         its AI confidence, 3D depth measurements, required asphalt repair weight, 
+         GPS coordinates, and visual heatmap images.
+--------------------------------------------------------------------------------
+Columns:
+  • id                 (Type: VARCHAR(64) / TEXT | PRIMARY KEY)
+                       Unique string ID for the damage event.
+                       Example: "dmg_1726074123_491"
+
+  • defect_class       (Type: VARCHAR(64) / TEXT | NOT NULL)
+                       Type of road defect detected by the YOLO AI model.
+                       Examples: "Pothole", "Longitudinal Crack", "Transverse Crack", "Alligator Crack"
+
+  • severity           (Type: VARCHAR(32) / TEXT | NOT NULL)
+                       Severity classification based on size, depth, and volume.
+                       Examples: "Low", "Medium", "High", "Critical"
+
+  • confidence         (Type: FLOAT / REAL | NOT NULL)
+                       AI model confidence score (0.0 to 1.0, or percentage).
+                       Example: 0.94 (meaning 94% confidence)
+
+  • max_depth_cm       (Type: FLOAT / REAL | DEFAULT 0.0)
+                       Maximum cavity depth of the pothole measured in centimeters using 3D depth estimation (MiDaS/Depth Anything).
+                       Example: 7.8 (cm)
+
+  • mean_depth_cm      (Type: FLOAT / REAL | DEFAULT 0.0)
+                       Average cavity depth across the entire defect area in centimeters.
+                       Example: 4.2 (cm)
+
+  • volume_liters      (Type: FLOAT / REAL | DEFAULT 0.0)
+                       Calculated total volume of the defect hole in Liters.
+                       Example: 18.5 (liters)
+
+  • asphalt_kg         (Type: FLOAT / REAL | DEFAULT 0.0)
+                       Calculated mass of asphalt repair material required to fill the hole (based on standard asphalt density ~2.3 kg/L).
+                       Example: 42.55 (kg)
+
+  • latitude           (Type: FLOAT / REAL)
+                       Geographic latitude of the defect location.
+                       Example: 20.2961
+
+  • longitude          (Type: FLOAT / REAL)
+                       Geographic longitude of the defect location.
+                       Example: 85.8245
+
+  • address            (Type: TEXT)
+                       Human-readable street address geocoded from GPS coordinates.
+                       Example: "Gita to Gohiria Main Road, BBSR, Odisha"
+
+  • frame_name         (Type: VARCHAR(128) / TEXT)
+                       Filename of the video frame image where defect was found.
+                       Example: "frame_000145.jpg"
+
+  • image_url          (Type: TEXT)
+                       Path/URL to the bounding-box image of the defect.
+                       Example: "/uploads/frame_000145_bbox.jpg"
+
+  • depth_heatmap_url  (Type: TEXT)
+                       Path/URL to the 3D depth heatmap visualization image.
+                       Example: "/uploads/frame_000145_depth.png"
+
+  • box_json           (Type: TEXT)
+                       Bounding box coordinates in JSON format [ymin, xmin, ymax, xmax] relative to the image frame.
+                       Example: "[120, 240, 350, 480]"
+
+  • created_at         (Type: TIMESTAMP WITH TIME ZONE / TIMESTAMP)
+                       Timestamp when the defect was logged.
+                       Example: "2026-09-11 22:40:15+05:30"
+
+--------------------------------------------------------------------------------
+TABLE 3: `gps_telemetry`
+Purpose: Stores continuous real-time GPS location points recorded while surveying roads.
+--------------------------------------------------------------------------------
+Columns:
+  • id          (Type: SERIAL / INTEGER PRIMARY KEY AUTOINCREMENT)
+                Sequential numeric ID for each GPS ping.
+                Example: 1, 2, 3...
+
+  • latitude    (Type: FLOAT / REAL | NOT NULL)
+                Vehicle latitude location.
+                Example: 20.2961
+
+  • longitude   (Type: FLOAT / REAL | NOT NULL)
+                Vehicle longitude location.
+                Example: 85.8245
+
+  • accuracy    (Type: FLOAT / REAL)
+                GPS signal precision radius in meters.
+                Example: 3.5 (meters accuracy)
+
+  • source      (Type: VARCHAR(64) / TEXT | DEFAULT 'live')
+                Data source tag (e.g., 'live', 'simulation', 'gpx_file').
+                Example: "live"
+
+  • timestamp   (Type: TIMESTAMP WITH TIME ZONE / TIMESTAMP)
+                Time when the GPS coordinate was logged.
+                Example: "2026-09-11 22:40:00+05:30"
+
+--------------------------------------------------------------------------------
+TABLE 4: `dispatch_orders`
+Purpose: Stores generated contractor work orders and tender dispatches for road repairs.
+--------------------------------------------------------------------------------
+Columns:
+  • id          (Type: VARCHAR(64) / TEXT | PRIMARY KEY)
+                Unique dispatch order identifier.
+                Example: "DISPATCH-20260911-001"
+
+  • payload     (Type: JSONB in Postgres / TEXT in SQLite | NOT NULL)
+                Complete JSON payload containing tender details: list of road defects, 
+                total asphalt required (kg), estimated cost (INR/USD), assigned repair contractor, 
+                urgency rating, and repair status (e.g., "Pending", "Dispatched", "Completed").
+                Example: 
+                {
+                  "order_id": "DISPATCH-20260911-001",
+                  "total_defects": 5,
+                  "total_asphalt_kg": 210.5,
+                  "estimated_cost_inr": 15750,
+                  "contractor": "Odisha Infra Works",
+                  "status": "Dispatched"
+                }
+
+  • created_at  (Type: TIMESTAMP WITH TIME ZONE / TIMESTAMP)
+                Timestamp when the work order was created.
+                Example: "2026-09-11 22:45:00+05:30"
+
+--------------------------------------------------------------------------------
+4. HOW THE DATA FLOWS (REAL-WORLD STEP-BY-STEP EXAMPLE)
+--------------------------------------------------------------------------------
+
+  Step 1: Survey Vehicle Driving
+  - The vehicle drives on the road with a dashcam and GPS sensor.
+  - Periodic location fixes are saved to the `gps_telemetry` table.
+
+  Step 2: AI Defect Detection
+  - The backend runs YOLO AI on video frames.
+  - If a pothole is found, 3D depth analysis measures its maximum depth (e.g., 8 cm),
+    calculates volume (e.g., 20 L), and computes required asphalt (e.g., 46 kg).
+  - The defect details are inserted into the `road_damages` table.
+
+  Step 3: GIS Mapping & Dashboard Visualization
+  - The frontend fetches data from `road_damages` and renders potholes on an interactive map.
+
+  Step 4: Smart Dispatch & Contractor Tendering
+  - Municipal authorities select critical defects and click "Dispatch Work Order".
+  - A dispatch order payload is assembled and saved in `dispatch_orders`.
+
+--------------------------------------------------------------------------------
+5. SUMMARY OF TABLE RELATIONSHIPS & QUICK REFERENCE
+--------------------------------------------------------------------------------
+
+  +------------------+         Matched by GPS / Time         +------------------+
+  |  gps_telemetry   | ------------------------------------> |   road_damages   |
+  +------------------+                                       +------------------+
+  | id               |                                       | id               |
+  | latitude         |                                       | defect_class     |
+  | longitude        |                                       | severity         |
+  | accuracy         |                                       | confidence       |
+  | source           |                                       | max_depth_cm     |
+  | timestamp        |                                       | volume_liters    |
+  +------------------+                                       | asphalt_kg       |
+                                                             | latitude         |
+                                                             | longitude        |
+                                                             | box_json         |
+                                                             +------------------+
+                                                                      |
+                                                             Grouped into Work Orders
+                                                                      v
+  +------------------+                                       +------------------+
+  |      users       |                                       | dispatch_orders  |
+  +------------------+                                       +------------------+
+  | id               |                                       | id               |
+  | name             |                                       | payload (JSON)   |
+  | email            |                                       | created_at       |
+  | password         |                                       +------------------+
+  | created_at       |
+  +------------------+
+
+--------------------------------------------------------------------------------
+End of Document — RoadSense AI Database Knowledge Base
+--------------------------------------------------------------------------------

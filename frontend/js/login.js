@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Main Login Submit ---
-  registerBtn.addEventListener('click', (e) => {
+  registerBtn.addEventListener('click', async (e) => {
     e.preventDefault();
     const emailVal = officerIdInput.value.trim().toLowerCase();
     const passVal = passkeyInput.value.trim();
@@ -316,15 +316,38 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Basic Validation Check
-    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+    registerBtn.disabled = true;
+    registerBtn.querySelector('.btn-text').textContent = 'VALIDATING PROFILE...';
 
-    if (!isValidEmail) {
+    try {
+      const response = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailVal, password: passVal })
+      });
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.detail || 'Authentication failed. Please check your credentials.');
+      }
+
+      const resData = await response.json();
+      if (resData.user && resData.user.name) {
+        const userPayload = JSON.stringify({
+          name: resData.user.name,
+          email: resData.user.email
+        });
+        localStorage.setItem('roadsense_user', userPayload);
+        sessionStorage.setItem('roadsense_user', userPayload);
+      }
+    } catch (error) {
+      registerBtn.disabled = false;
+      registerBtn.querySelector('.btn-text').textContent = 'Authenticate Profile';
       sentinelHead.parentElement.classList.add('secure-mode');
       visor.classList.add('visor-error');
       triggerShake(sentinelHead);
       sentinelGlow.style.background = 'var(--error)';
-      showCustomModal('Access Denied: Unrecognized RoadSense operative clearance.', 'Authentication Failure');
+      showCustomModal(error.message, 'Authentication Notice');
       setTimeout(() => {
         visor.classList.remove('visor-error');
         sentinelHead.parentElement.classList.remove('secure-mode');
@@ -346,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
         pageBody.classList.add('page-exit');
         
         setTimeout(() => {
-          window.location.href = 'landing.html';
+          window.location.href = 'dashboard.html';
         }, 650);
       }, 600);
     }, 800);
