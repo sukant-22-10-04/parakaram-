@@ -48,3 +48,8 @@ model2/calibration/calibration_data.csv.txt
 
 # Keep the trained YOLO model in GitHub
 !models/best.pt
+# Local database
+backend/app/roadsense.db
+
+# Local database
+backend/app/roadsense.db

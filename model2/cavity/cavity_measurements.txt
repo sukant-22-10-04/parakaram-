@@ -1,0 +1,14 @@
+CAVITY ANALYSIS
+================
+Positive threshold: 0.134383
+Negative threshold: -0.167593
+
+Positive candidate region
+Pixels: 21031
+Mean relative depth: 0.211581
+Maximum relative depth: 0.523531
+
+Negative candidate region
+Pixels: 21031
+Mean relative depth: 0.205173
+Maximum relative depth: 0.276846

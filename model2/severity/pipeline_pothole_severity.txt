@@ -1,0 +1,10 @@
+POTHOLE SEVERITY CLASSIFICATION
+================================
+
+Final severity: HIGH
+Weighted score: 2.400/3.000
+
+Mean depth deviation: 2.675769
+Maximum depth deviation: 3.252477
+Cavity area: 1387.00 pixel^2
+Relative volume: 3711.291508

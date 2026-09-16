@@ -1,0 +1,11 @@
+POTHOLE CAVITY ANALYSIS
+=======================
+
+Depth map: (518, 406)
+Pothole depth box: (153,195) -> (254,324)
+Analysis ROI: (113,144) -> (294,375)
+
+Negative threshold: -2.381182
+Negative cavity pixels: 8363
+Mean deviation: 2.641302
+Maximum deviation: 3.003650

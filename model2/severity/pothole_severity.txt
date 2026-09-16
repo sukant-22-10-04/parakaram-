@@ -1,0 +1,32 @@
+POTHOLE SEVERITY CLASSIFICATION
+===============================
+
+INPUT MEASUREMENTS
+------------------
+Cavity pixels: 8363
+Cavity area: 8363.00 pixel^2
+Mean depth deviation: 2.641302
+Median depth deviation: 2.624299
+Maximum depth deviation: 3.003650
+Relative cavity volume: 22089.204878
+
+INDIVIDUAL SCORES
+-----------------
+Depth score: 3/3
+Area score: 3/3
+Volume score: 3/3
+
+FINAL CLASSIFICATION
+--------------------
+Weighted score: 3.000/3.000
+Severity: HIGH
+Measurement consistency: HIGH
+
+EXPLANATION
+-----------
+The pothole shows large relative depth, area and volume characteristics.
+
+IMPORTANT NOTE
+---------------
+Severity thresholds are provisional and based on relative Depth Anything V2 measurements. They are not physical road-engineering standards.
+Metric calibration is required before reporting real-world depth, area, or volume units.

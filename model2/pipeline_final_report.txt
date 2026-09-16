@@ -1,0 +1,16 @@
+ROAD DAMAGE END-TO-END REPORT
+==============================
+
+Input image: India_006847.jpg
+YOLO pothole detected: False
+Fallback used: True
+
+Pothole bounding box: (438, 447, 479, 500)
+Cavity pixels: 1387
+Cavity area: 1387.00 pixel^2
+Mean depth deviation: 2.675769
+Median depth deviation: 2.655562
+Maximum depth deviation: 3.252477
+Relative volume: 3711.291508
+Severity score: 2.400/3.000
+FINAL SEVERITY: HIGH

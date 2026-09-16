@@ -1,0 +1,33 @@
+POTHOLE AREA + VOLUME MEASUREMENTS
+=================================
+
+Depth map shape: (518, 406)
+Cavity pixels: 8363
+
+AREA
+----
+Cavity area: 8363.00 pixel^2
+
+DEPTH DEVIATION
+---------------
+Mean depth deviation: 2.641302
+Median depth deviation: 2.624299
+Maximum depth deviation: 3.003650
+
+VOLUME
+------
+Relative cavity volume: 22089.204878
+Volume unit: pixel^2 × relative-depth-unit
+
+CAVITY BOUNDING BOX
+-------------------
+Top-left: (177, 144)
+Bottom-right: (293, 270)
+Width: 117 pixels
+Height: 127 pixels
+
+NOTE
+----
+Depth Anything V2 currently provides relative depth.
+Therefore area and volume are not yet in physical units such as cm^2 or cm^3.
+Metric calibration will be added in the calibration stage.

@@ -1,0 +1,23 @@
+ROAD DAMAGE MODEL 2 MEASUREMENTS
+================================
+
+Input image: India_006847.jpg
+YOLO fallback used: True
+
+Pothole box: (438, 447, 479, 500)
+Context crop: (377,368) -> (540,579)
+Depth shape: (211, 163)
+
+Cavity pixels: 1387
+Cavity area: 1387.000000 pixel^2
+Mean depth deviation: 2.675769
+Median depth deviation: 2.655562
+Maximum depth deviation: 3.252477
+Relative volume: 3711.291508
+Cross-check volume: 3711.291508
+
+Depth score: 3/3
+Area score: 2/3
+Volume score: 2/3
+Weighted severity score: 2.400000/3
+Final severity: HIGH
