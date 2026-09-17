@@ -1,0 +1,1083 @@
+/* ============================================================
+   ROADSENSE — GLOBAL ENHANCEMENT LAYER v2.0
+   ============================================================ */
+
+/* --- FONT IMPORTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap');
+
+/* ============================================================
+   ENHANCED KEYFRAME ANIMATIONS
+   ============================================================ */
+
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-200%) skewX(-20deg); }
+  100% { transform: translateX(400%) skewX(-20deg); }
+}
+
+@keyframes borderGlow {
+  0%   { box-shadow: 0 0 8px rgba(6,182,212,0.2); }
+  50%  { box-shadow: 0 0 16px rgba(37,99,235,0.3); }
+  100% { box-shadow: 0 0 8px rgba(6,182,212,0.2); }
+}
+
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes slideInBounce {
+  0%   { opacity: 0; transform: translateY(40px) scale(0.94); }
+  70%  { opacity: 1; transform: translateY(-4px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes rippleExpand {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.15); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.1); }
+  70%       { transform: scale(1); }
+}
+
+@keyframes glitchFlicker {
+  0%, 92%, 100% { opacity: 1; transform: none; }
+  93%  { opacity: 0.8; transform: translateX(-2px) skewX(1deg); }
+  95%  { opacity: 0.9; transform: translateX(2px) skewX(-1deg); }
+  97%  { opacity: 0.7; transform: translateX(-1px); }
+}
+
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 5px currentColor, 0 0 20px currentColor; }
+  50%       { box-shadow: 0 0 10px currentColor, 0 0 40px currentColor; }
+}
+
+@keyframes scanLineSweep {
+  0%   { top: 0%; opacity: 1; }
+  100% { top: 100%; opacity: 0.3; }
+}
+
+/* ============================================================
+   GLOBAL FONT SMOOTHING
+   ============================================================ */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+p, span, li { line-height: 1.6; }
+
+/* ============================================================
+   BRAND TITLE — ORBITRON WITH GRADIENT
+   ============================================================ */
+
+.brand h2 {
+  font-family: 'Orbitron', 'Plus Jakarta Sans', sans-serif !important;
+  letter-spacing: 0.12em !important;
+  font-size: 2rem !important;
+  font-weight: 900 !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(6,182,212,0.4));
+}
+
+.sidebar-brand span {
+  font-family: 'Orbitron', 'Plus Jakarta Sans', sans-serif !important;
+  letter-spacing: 0.06em !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+aside h1.text-xl {
+  font-family: 'Orbitron', sans-serif !important;
+  letter-spacing: 0.06em !important;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   HEADER ENHANCEMENTS
+   ============================================================ */
+
+.top-header,
+header.glass-panel {
+  background: rgba(2,6,23,0.85) !important;
+  backdrop-filter: blur(30px) !important;
+  border-bottom: 1px solid rgba(6,182,212,0.12) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+}
+
+.header-left h2,
+#current-page-title {
+  font-size: 1.55rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em;
+}
+
+#page-title {
+  font-family: 'Orbitron', 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  background: linear-gradient(135deg, #f8fafc, #7dd3fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.team-badge {
+  font-size: 0.68rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+.avatar {
+  background: linear-gradient(135deg, rgba(37,99,235,0.25), rgba(6,182,212,0.15)) !important;
+  border: 1px solid rgba(6,182,212,0.4) !important;
+  box-shadow: 0 0 12px rgba(6,182,212,0.15) !important;
+  transition: all 0.3s ease !important;
+}
+
+.avatar:hover {
+  box-shadow: 0 0 20px rgba(6,182,212,0.35) !important;
+  transform: scale(1.05);
+}
+
+/* ============================================================
+   SIDEBAR ENHANCEMENTS
+   ============================================================ */
+
+.sidebar {
+  background: linear-gradient(180deg, rgba(2,6,23,0.95) 0%, rgba(15,23,42,0.92) 100%) !important;
+  box-shadow: 4px 0 30px rgba(0,0,0,0.4), inset -1px 0 0 rgba(6,182,212,0.08) !important;
+}
+
+.nav-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-size: 0.9rem !important;
+}
+
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6,182,212,0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nav-btn:hover::after { opacity: 1; }
+
+.nav-btn:hover {
+  transform: translateX(4px) !important;
+}
+
+.nav-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: linear-gradient(180deg, #06b6d4, #2563eb);
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 12px rgba(6,182,212,0.7);
+}
+
+.nav-btn.active {
+  background: linear-gradient(90deg, rgba(6,182,212,0.12), rgba(37,99,235,0.05), transparent) !important;
+  color: #e2e8f0 !important;
+  font-weight: 700 !important;
+  border-left: none !important;
+  padding-left: 22px !important;
+}
+
+.system-status {
+  padding: 8px 12px !important;
+  background: rgba(16,185,129,0.08) !important;
+  border: 1px solid rgba(16,185,129,0.15) !important;
+  border-radius: 10px !important;
+}
+
+.status-dot {
+  width: 10px !important;
+  height: 10px !important;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.2), 0 0 12px rgba(16,185,129,0.5) !important;
+}
+
+.logout-btn,
+#contractor-logout-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.logout-btn:hover,
+#contractor-logout-btn:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 8px 25px rgba(239,68,68,0.25) !important;
+}
+
+/* ============================================================
+   KPI CARDS
+   ============================================================ */
+
+.kpi-value {
+  font-size: 2.4rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -1.5px !important;
+}
+
+.kpi-data h3 {
+  font-size: 0.76rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 700 !important;
+}
+
+.kpi-card {
+  will-change: transform;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2), 0 0 0 1px rgba(6,182,212,0.2) !important;
+}
+
+/* ============================================================
+   GLASS PANELS
+   ============================================================ */
+
+.glass-panel {
+  will-change: transform;
+}
+
+.glass-panel.p-6:hover,
+.glass-panel.p-4:hover {
+  border-color: rgba(6,182,212,0.18) !important;
+}
+
+/* ============================================================
+   PANEL HEADERS
+   ============================================================ */
+
+.panel-header h3,
+.wireframe-panel .panel-header h3 {
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+}
+
+.panel-header p,
+.wireframe-panel .panel-header p {
+  font-size: 0.8rem !important;
+  line-height: 1.5 !important;
+}
+
+/* ============================================================
+   LIVE INDICATOR BADGES
+   ============================================================ */
+
+.live-indicator {
+  position: relative;
+  overflow: hidden;
+  font-size: 0.66rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+}
+
+.live-indicator::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  animation: shimmerSweep 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ============================================================
+   BUTTON SYSTEM ENHANCEMENT
+   ============================================================ */
+
+.magnetic-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.25s ease,
+              filter 0.25s ease !important;
+  border-radius: 18px !important;
+}
+
+.magnetic-btn .btn-text {
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.magnetic-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.magnetic-btn:hover::after {
+  animation: shimmerSweep 0.75s ease-in-out forwards;
+}
+
+.magnetic-btn:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 25px 50px -10px rgba(37,99,235,0.55) !important;
+}
+
+.magnetic-btn:active {
+  transform: scale(0.97) translateY(1px) !important;
+}
+
+/* Dashboard action buttons */
+.upload-action-btn.btn-glow-green {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.upload-action-btn.btn-glow-green::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.upload-action-btn.btn-glow-green:hover::after {
+  animation: shimmerSweep 0.7s ease-in-out forwards;
+}
+
+.upload-action-btn.btn-glow-green:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 30px rgba(34,197,94,0.35) !important;
+}
+
+.upload-action-btn.btn-secondary {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+}
+
+.upload-action-btn.btn-secondary:hover {
+  border-color: rgba(6,182,212,0.5) !important;
+  box-shadow: 0 0 15px rgba(6,182,212,0.15), inset 0 0 15px rgba(6,182,212,0.05) !important;
+  transform: translateY(-2px) !important;
+  color: #67e8f9 !important;
+}
+
+/* Contractor anti-fraud buttons */
+button[onclick*="openScanner"] {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease !important;
+}
+
+button[onclick*="openScanner"]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+button[onclick*="openScanner"]:hover::after {
+  animation: shimmerSweep 0.7s ease-in-out forwards;
+}
+
+button[onclick*="openScanner"]:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 30px rgba(52,211,153,0.4) !important;
+}
+
+/* Mesh control buttons */
+.mesh-btn {
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+}
+
+.mesh-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2) !important;
+  color: #38bdf8 !important;
+}
+
+/* ============================================================
+   INPUT FIELDS
+   ============================================================ */
+
+.input-wrapper input {
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  letter-spacing: 0.02em;
+  font-size: 1rem !important;
+}
+
+.input-wrapper input:focus {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 25px rgba(6,182,212,0.12), inset 0 2px 5px rgba(0,0,0,0.05) !important;
+}
+
+.otp-input {
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-size: 1.3rem !important;
+  font-weight: 900 !important;
+  width: 44px !important;
+  height: 52px !important;
+}
+
+.otp-input:focus {
+  transform: translateY(-4px) scale(1.08) !important;
+  box-shadow: 0 8px 20px rgba(6,182,212,0.3) !important;
+  border-color: #06b6d4 !important;
+  background: rgba(6,182,212,0.08) !important;
+}
+
+/* ============================================================
+   INCIDENT LIST
+   ============================================================ */
+
+.incident-item {
+  transition: all 0.25s ease !important;
+}
+
+.incident-item:hover {
+  transform: translateX(4px) !important;
+  background: rgba(255,255,255,0.04) !important;
+}
+
+/* ============================================================
+   CONTRACTOR JOB CARDS
+   ============================================================ */
+
+.cyber-card {
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.cyber-card:hover {
+  transform: perspective(1000px) translateY(-6px) rotateX(1deg) !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25), 0 0 20px rgba(245,158,11,0.12) !important;
+}
+
+.cyber-card::before {
+  background: linear-gradient(180deg, #f59e0b, #ef4444, transparent) !important;
+  width: 3px !important;
+  opacity: 0.9 !important;
+  transition: opacity 0.3s ease;
+}
+
+.cyber-card:hover::before {
+  opacity: 1 !important;
+  box-shadow: 4px 0 12px rgba(245,158,11,0.3);
+}
+
+/* ============================================================
+   DEPTH KPI CARDS
+   ============================================================ */
+
+.depth-kpi-card {
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.depth-kpi-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 16px 32px rgba(0,0,0,0.2) !important;
+}
+
+/* ============================================================
+   UPLOAD DROPZONES
+   ============================================================ */
+
+.upload-dropzone {
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-dropzone:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(6,182,212,0.4) !important;
+  box-shadow: 0 16px 32px rgba(0,0,0,0.2), 0 0 20px rgba(6,182,212,0.1) !important;
+}
+
+/* ============================================================
+   MAP WRAPPER
+   ============================================================ */
+
+.map-wrapper {
+  box-shadow: 0 0 0 1px rgba(6,182,212,0.1), 0 20px 40px rgba(0,0,0,0.3) !important;
+}
+
+/* ============================================================
+   VOICE AGENT
+   ============================================================ */
+
+.voice-agent-orb {
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.3), 0 0 30px rgba(37,99,235,0.4), 0 0 60px rgba(6,182,212,0.2) !important;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.voice-agent-orb:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 0 0 4px rgba(6,182,212,0.4), 0 0 40px rgba(6,182,212,0.5), 0 0 80px rgba(6,182,212,0.3) !important;
+}
+
+.voice-agent-panel {
+  border: 1px solid rgba(6,182,212,0.2) !important;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(6,182,212,0.1) !important;
+}
+
+.voice-chip {
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.voice-chip:hover {
+  transform: translateY(-2px) scale(1.04) !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2) !important;
+}
+
+/* ============================================================
+   LOGIN/SIGNIN CARD
+   ============================================================ */
+
+.login-glass-card {
+  border: 1px solid rgba(6,182,212,0.12) !important;
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.25),
+    0 0 0 1px rgba(255,255,255,0.03),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 0 60px rgba(6,182,212,0.06) !important;
+  transition: all 0.5s ease !important;
+}
+
+.login-glass-card:hover {
+  border-color: rgba(6,182,212,0.2) !important;
+  box-shadow:
+    0 50px 90px rgba(0,0,0,0.3),
+    0 0 0 1px rgba(255,255,255,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 0 80px rgba(6,182,212,0.1) !important;
+}
+
+.brand p {
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  font-weight: 700 !important;
+}
+
+/* ============================================================
+   MODAL ENHANCEMENTS
+   ============================================================ */
+
+.modal-icon {
+  font-size: 3rem !important;
+  animation: floatUpDown 3s ease-in-out infinite;
+}
+
+.modal-card h3 {
+  font-size: 1.3rem !important;
+  font-weight: 900 !important;
+}
+
+.modal-close-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  padding: 14px 28px !important;
+  border-radius: 16px !important;
+}
+
+.modal-close-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.modal-close-btn:hover::after {
+  animation: shimmerSweep 0.75s ease-in-out forwards;
+}
+
+.modal-close-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 30px rgba(37,99,235,0.4) !important;
+}
+
+/* ============================================================
+   AI SENTINEL
+   ============================================================ */
+
+.ai-sentinel {
+  filter: drop-shadow(0 0 20px rgba(6,182,212,0.3));
+}
+
+.sentinel-head {
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.5),
+    inset 0 -8px 25px rgba(0,0,0,0.5),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 0 30px rgba(6,182,212,0.15) !important;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 10px; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(6,182,212,0.4), rgba(37,99,235,0.3));
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(6,182,212,0.7), rgba(37,99,235,0.5));
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+
+::selection {
+  background: rgba(6,182,212,0.3) !important;
+  color: #f8fafc !important;
+}
+
+/* ============================================================
+   SEGMENTED CONTROLS
+   ============================================================ */
+
+.seg-btn {
+  transition: all 0.2s ease !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+}
+
+/* ============================================================
+   BADGE POLISH
+   ============================================================ */
+
+.badge, .new-badge {
+  font-size: 0.6rem !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 800 !important;
+  padding: 2px 7px !important;
+}
+
+/* ============================================================
+   CONTRACT CARDS
+   ============================================================ */
+
+.tender-card, .contract-card {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.tender-card:hover, .contract-card:hover {
+  transform: translateY(-4px) scale(1.01) !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2), 0 0 0 1px rgba(6,182,212,0.15) !important;
+}
+
+/* ============================================================
+   SCANNER MODAL
+   ============================================================ */
+
+#scanner-modal-body {
+  box-shadow: 0 -20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(52,211,153,0.1) !important;
+}
+
+#btn-submit-audit:not(:disabled) {
+  background: linear-gradient(135deg, #065f46, #10b981) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 25px rgba(16,185,129,0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+#btn-submit-audit:not(:disabled):hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 35px rgba(16,185,129,0.45) !important;
+}
+
+/* ============================================================
+   NOTIFY AUTHORITY MODAL
+   ============================================================ */
+
+#notify-authority-modal > div {
+  animation: slideInBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+#notify-authority-email:focus,
+#notify-authority-org:focus,
+#notify-authority-priority:focus,
+#notify-authority-notes:focus,
+#upload-place-lat:focus,
+#upload-place-lon:focus {
+  border-color: rgba(6,182,212,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.1), 0 4px 12px rgba(0,0,0,0.15) !important;
+  outline: none !important;
+}
+
+/* ============================================================
+   QC COMPARISON GRID
+   ============================================================ */
+
+#qc-comparison-grid > div {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#qc-comparison-grid > div:hover {
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   DEPTH CANVAS
+   ============================================================ */
+
+.depth-canvas-viewport-container {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(6,182,212,0.1), 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* ============================================================
+   SUBTLE GRID BACKGROUND
+   ============================================================ */
+
+.sections-container {
+  background-image:
+    linear-gradient(rgba(6,182,212,0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6,182,212,0.012) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .kpi-value { font-size: 2rem !important; }
+  .brand h2 { font-size: 1.65rem !important; }
+  #page-title { font-size: 1.15rem !important; }
+  .panel-header h3 { font-size: 0.95rem !important; }
+}
+
+/* ============================================================
+   CROSS-PAGE CONSISTENCY LAYER — All Pages Unified v3.0
+   ============================================================ */
+
+/* === UNIVERSAL FONT STACK (every page) === */
+* {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+code, pre, .font-mono,
+[class*="font-mono"],
+[style*="IBM Plex Mono"],
+[style*="font-mono"] {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace !important;
+}
+
+/* === UNIVERSAL COLOR TOKENS === */
+/* These ensure all pages use identical accent colors */
+:root {
+  --rs-cyan: #06B6D4;
+  --rs-cyan-light: #22D3EE;
+  --rs-cyan-dim: rgba(6,182,212,0.15);
+  --rs-blue: #2563EB;
+  --rs-amber: #F59E0B;
+  --rs-amber-dim: rgba(245,158,11,0.15);
+  --rs-green: #10B981;
+  --rs-green-dim: rgba(16,185,129,0.12);
+  --rs-red: #EF4444;
+  --rs-red-dim: rgba(239,68,68,0.12);
+  --rs-surface-1: rgba(15,23,42,0.65);
+  --rs-surface-2: rgba(15,23,42,0.85);
+  --rs-border: rgba(255,255,255,0.07);
+  --rs-border-accent: rgba(6,182,212,0.2);
+}
+
+/* === STATUS INDICATORS — all pages same style === */
+/* Green "live" status dots */
+[style*="bg-emerald-400"],
+.status-dot.pulsing,
+span[style*="background:#10b981"],
+span[style*="background: #10b981"] {
+  box-shadow: 0 0 0 2px rgba(16,185,129,0.2), 0 0 8px rgba(16,185,129,0.5) !important;
+}
+
+/* Amber "field" status dots */
+span[style*="background:#f59e0b"],
+span[style*="background: #f59e0b"] {
+  box-shadow: 0 0 0 2px rgba(245,158,11,0.2), 0 0 8px rgba(245,158,11,0.5) !important;
+}
+
+/* === GLASS SURFACE — universal card base === */
+/* Every card across every page gets identical glass treatment */
+.glass-panel,
+.login-glass-card,
+.modal-card,
+.app-modal,
+[id$="-modal"] > div {
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+
+/* === ALL HEADERS (top bars) — identical look === */
+header,
+.top-header,
+header.glass-panel {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* === PAGE TITLES — same Orbitron+gradient on all pages === */
+#current-page-title,
+#page-title,
+.brand h2,
+.header-left h2 {
+  font-family: 'Orbitron', 'Plus Jakarta Sans', sans-serif !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+
+/* === ICON GLOW — consistent across pages === */
+/* Cyan icons */
+.fa-road.brand-icon,
+.fa-solid.brand-icon {
+  filter: drop-shadow(0 0 8px rgba(6,182,212,0.6)) !important;
+  color: #22d3ee !important;
+}
+
+/* Amber icons (contractor) */
+.fa-hard-hat,
+aside h1 .fa-hard-hat {
+  filter: drop-shadow(0 0 8px rgba(245,158,11,0.5));
+}
+
+/* === CTA BUTTONS — same size + style across pages === */
+.magnetic-btn,
+button[type="submit"].magnetic-btn,
+#login-btn,
+#register-btn {
+  border-radius: 16px !important;
+  padding: 18px 24px !important;
+}
+
+.btn-text,
+.magnetic-btn > .btn-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* === FORM LABELS — same on login/signin/contractor-login === */
+.input-wrapper label {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: #94a3b8 !important;
+}
+
+.input-wrapper input:focus ~ label,
+.input-wrapper input:not(:placeholder-shown) ~ label {
+  font-size: 0.6rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+/* === INPUT FIELDS — same radius, padding, style on all pages === */
+.input-wrapper input {
+  border-radius: 14px !important;
+  padding: 22px 48px 8px 16px !important;
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+}
+
+/* === FORM ACTIONS ROW === */
+.form-actions {
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+}
+
+/* === SIGNUP / LOGIN PROMPT === */
+.signup-prompt {
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+
+.signup-prompt a {
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* === MODAL CARDS — same on all pages === */
+.modal-card {
+  border-radius: 24px !important;
+  padding: 36px 32px !important;
+}
+
+.modal-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 1.2rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.modal-card p {
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+}
+
+.modal-close-btn {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  border-radius: 14px !important;
+  padding: 14px 24px !important;
+}
+
+/* === BADGE / PILL TOKENS — consistent on all pages === */
+.badge,
+.live-indicator,
+.secure-badge,
+[class*="badge"] {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 0.62rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+
+/* === OTP BOXES — same on login + signin === */
+.otp-input {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 1.3rem !important;
+  font-weight: 900 !important;
+  width: 46px !important;
+  height: 52px !important;
+  border-radius: 14px !important;
+}
+
+/* === PASSWORD CHECKLIST — same on login + signin === */
+.password-checklist {
+  gap: 4px 12px !important;
+}
+
+.password-checklist li {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.73rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* === STRENGTH BAR — same on login + signin === */
+.strength-meter-container {
+  height: 5px !important;
+  border-radius: 10px !important;
+  margin-top: 10px !important;
+}
+
+/* === SECTION HEADINGS on dashboard — all same size === */
+.panel-header h3 {
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+}
+
+/* === MUTED TEXT — same shade on all pages === */
+.panel-header p,
+.text-muted,
+var(--text-muted) {
+  font-size: 0.8rem !important;
+  line-height: 1.5 !important;
+  opacity: 0.85;
+}
+
+/* === SCROLLABLE CONTAINERS — all same grid background === */
+.sections-container,
+.flex-1.overflow-y-auto.p-6,
+.flex-1.overflow-y-auto {
+  background-image:
+    linear-gradient(rgba(6,182,212,0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6,182,212,0.01) 1px, transparent 1px) !important;
+  background-size: 44px 44px !important;
+}
+
+/* === CONSISTENT TRANSITION TIMING on every interactive element === */
+*,
+*::before,
+*::after {
+  transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* But keep fast transitions on non-spring elements */
+input,
+textarea,
+select {
+  transition-timing-function: ease !important;
+}

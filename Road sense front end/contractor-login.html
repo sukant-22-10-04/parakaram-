@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoadSense — Contractor Access</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="enhancement.css">
+
+</head>
+<body id="page-body">
+
+  <div class="video-container">
+    <video autoplay loop muted playsinline class="bg-video">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-network-lines-and-dots-loop-27538-large.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <div class="orb orb-primary"></div>
+  <div class="orb orb-secondary"></div>
+
+  <div class="login-wrapper drop-in">
+    
+    <div class="ai-sentinel" id="ai-sentinel">
+      <div class="sentinel-head" id="sentinel-head">
+        <div class="sentinel-gloss"></div>
+        <div class="visor" id="visor">
+          <div class="visor-scanner"></div>
+          <div class="visor-icon" id="visor-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="eye-track">
+          <div class="eye" id="eye">
+            <div class="iris" id="iris"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sentinel-glow" id="sentinel-glow"></div>
+    </div>
+
+    <!-- GLASS CARD -->
+    <div class="login-glass-card" id="tilt-card">
+      <div class="card-glare" id="card-glare"></div>
+
+      <!-- ============================================== -->
+      <!-- PANEL 1: LOGIN FORM -->
+      <!-- ============================================== -->
+      <div id="login-panel" class="auth-panel">
+        <div class="brand">
+          <h2 data-i18n="login_title">ROADSENSE</h2>
+          <p data-i18n="login_subtitle">Access Contractor Admin Profile</p>
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;">
+            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;box-shadow:0 0 8px #f59e0b;animation:heartbeat 2s ease-in-out infinite;"></span>
+            <span style="font-size:0.62rem;color:#f59e0b;font-weight:700;letter-spacing:0.1em;font-family:'IBM Plex Mono',monospace;">FIELD OPERATIVE CHANNEL</span>
+          </div>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div class="input-group">
+            <div class="input-wrapper">
+              <input type="text" id="officer-id" placeholder=" " value="" autocomplete="username" required>
+              <label for="officer-id" id="email-label">Email Address or Registered Name</label>
+              <div class="input-border"></div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-wrapper">
+              <input type="password" id="passkey" placeholder=" " value="" required>
+              <label for="passkey" data-i18n="login_passkey">Passkey</label>
+              <button type="button" class="toggle-password-btn" id="toggle-pwd-btn">
+                <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+              <div class="input-border"></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <label class="remember-label">
+              <input type="checkbox" id="remember-me" checked> <span data-i18n="login_remember">Remember me</span>
+            </label>
+          </div>
+
+          <button type="submit" class="magnetic-btn group" id="login-btn">
+            <div class="btn-background" style="background:linear-gradient(135deg,#f59e0b,#d97706);"></div>
+            <span class="btn-text" data-i18n="login_auth_btn">
+              <i class="fa-solid fa-hard-hat" style="margin-right:8px;"></i>Login as Contractor
+            </span>
+            <div class="btn-flare"></div>
+          </button>
+          
+
+        </form>
+      </div>
+
+
+
+
+    </div>
+  </div>
+
+  <!-- ANIMATED SECURITY ALERT MODAL -->
+  <div id="custom-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-icon">⚠️</div>
+      <h3 id="modal-title" data-i18n="modal_title">Security Alert</h3>
+      <p id="modal-message" data-i18n="modal_message">Please enter your Official Email first to recover your key.</p>
+      <button type="button" class="modal-close-btn" onclick="closeModal()" data-i18n="modal_close">Acknowledge & Close</button>
+    </div>
+  </div>
+
+
+  <script src="./mock-backend.js"></script>
+  <script src="contractor-login.js"></script>
+</body>
+</html>

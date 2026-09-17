@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoadSense — Secure Registration</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="signin.css">
+  <link rel="stylesheet" href="enhancement.css">
+
+</head>
+<body id="page-body">
+
+  <div class="video-container">
+    <video autoplay loop muted playsinline class="bg-video">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-network-lines-and-dots-loop-27538-large.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <div class="orb orb-primary"></div>
+  <div class="orb orb-secondary"></div>
+  <!-- Floating particles -->
+  <div style="width:4px;height:4px;background:rgba(6,182,212,0.5);border-radius:50%;position:fixed;top:20%;left:15%;animation:floatUpDown 5s ease-in-out infinite;filter:blur(1px);"></div>
+  <div style="width:3px;height:3px;background:rgba(37,99,235,0.5);border-radius:50%;position:fixed;top:55%;left:80%;animation:floatUpDown 7s ease-in-out infinite 1.5s;filter:blur(1px);"></div>
+  <div style="width:5px;height:5px;background:rgba(6,182,212,0.3);border-radius:50%;position:fixed;top:75%;left:25%;animation:floatUpDown 6s ease-in-out infinite 2.5s;filter:blur(1px);"></div>
+
+  <div class="login-wrapper drop-in">
+    
+    <div class="ai-sentinel" id="ai-sentinel">
+      <div class="sentinel-head" id="sentinel-head">
+        <div class="sentinel-gloss"></div>
+        <div class="visor" id="visor">
+          <div class="visor-scanner"></div>
+          <div class="visor-icon" id="visor-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="eye-track">
+          <div class="eye" id="eye">
+            <div class="iris" id="iris"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sentinel-glow" id="sentinel-glow"></div>
+    </div>
+
+    <!-- GLASS CARD -->
+    <div class="login-glass-card" id="tilt-card">
+      <div class="card-glare" id="card-glare"></div>
+
+      <div class="brand">
+        <h2 data-i18n="sign_title">ROADSENSE</h2>
+        <p data-i18n="sign_subtitle">Initialize Quantum Neural Profile</p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;">
+          <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;animation:heartbeat 2s ease-in-out infinite;"></span>
+          <span style="font-size:0.62rem;color:#10b981;font-weight:700;letter-spacing:0.1em;font-family:'IBM Plex Mono',monospace;">REGISTRATION CHANNEL OPEN</span>
+        </div>
+      </div>
+
+      <form id="signup-form">
+        <div class="input-group">
+          <div class="custom-dropdown" style="pointer-events: none;">
+            <div class="dropdown-selected" style="justify-content: center;">
+              <span id="selected-text" style="color: var(--primary-light); letter-spacing: 0.1em; font-weight: 800;" data-i18n="sign_secure">SECURE REGISTRATION</span>
+            </div>
+            <input type="hidden" id="user-role" value="authority">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <input type="text" id="fullname" placeholder=" " autocomplete="off" required>
+            <label for="fullname" data-i18n="sign_fullname">Full Legal Name</label>
+            <div class="input-border"></div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <input type="email" id="email" placeholder=" " autocomplete="off" required>
+            <label for="email" id="email-label" data-i18n="sign_email">Official Email</label>
+            <button type="button" class="inline-action-btn" id="send-otp-btn" data-i18n="sign_send_otp">Send OTP</button>
+            <div class="input-border"></div>
+          </div>
+        </div>
+
+        <div class="otp-section-wrapper" id="otp-section" style="display: none;">
+          <div class="otp-label-info" data-i18n="sign_otp_info">Enter 6-digit verification code:</div>
+          <div class="otp-container">
+            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+            <input type="text" class="otp-input" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+          </div>
+          <div id="signup-otp-validation" class="otp-validation-message" hidden>Numbers only are allowed.</div>
+          <button type="button" class="inline-verify-btn" id="verify-otp-btn" data-i18n="sign_verify_otp">Verify Code ✓</button>
+          <div class="otp-timer" id="otp-timer" data-i18n="sign_otp_timer">Resend the code in 01:00</div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <input type="password" id="password" placeholder=" " required>
+            <label for="password" data-i18n="sign_passkey">Passkey</label>
+            <button type="button" class="toggle-password-btn" id="toggle-pwd-btn">
+              <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+            <div class="input-border"></div>
+          </div>
+          
+          <div class="strength-meter-container">
+            <div class="strength-bar" id="strength-bar"></div>
+          </div>
+
+          <ul class="password-checklist" id="password-checklist">
+            <li id="length-check" class="invalid" data-i18n="pwd_len">At least 8 characters</li>
+            <li id="uppercase-check" class="invalid" data-i18n="pwd_up">At least one uppercase letter</li>
+            <li id="number-check" class="invalid" data-i18n="pwd_num">At least one number</li>
+            <li id="special-check" class="invalid" data-i18n="pwd_spec">At least one special character</li>
+          </ul>
+        </div>
+
+        <div class="form-actions">
+          <span class="secure-badge" data-i18n="sign_encrypted">🔒 END-TO-END ENCRYPTED</span>
+        </div>
+
+        <button type="button" class="magnetic-btn group" id="register-btn">
+          <div class="btn-background"></div>
+          <span class="btn-text" data-i18n="sign_init_btn">
+            <i class="fa-solid fa-rocket" style="margin-right:8px;"></i>INITIALIZE SYSTEM
+          </span>
+          <div class="btn-flare"></div>
+        </button>
+        
+        <div class="signup-prompt">
+          <span data-i18n="sign_already">Already Registered?</span> <a href="login.html" data-i18n="sign_access_link">Access Login Panel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <script src="./mock-backend.js"></script>
+  <script src="signin.js"></script>
+</body>
+</html>

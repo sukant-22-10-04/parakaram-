@@ -1,0 +1,310 @@
+/* ============================================================
+   ROADSENSE FIELD OPERATIVE COMMAND — CONTRACTOR PORTAL CSS
+   Aesthetic: Ultra-modern Dark Cyber Command Center
+   Strict Dark Theme & High-Performance Typography
+   ============================================================ */
+
+:root {
+  --bg-main: #020617;
+  --bg-surface: rgba(15, 23, 42, 0.75);
+  --bg-surface-elevated: rgba(30, 41, 59, 0.85);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(245, 158, 11, 0.3);
+  
+  --primary-amber: #f59e0b;
+  --primary-cyan: #06b6d4;
+  --primary-emerald: #10b981;
+  --primary-rose: #f43f5e;
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-display: 'Orbitron', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Base Body Styles */
+body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* Background Cyber Grid */
+.cyber-grid-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(14, 165, 233, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 0.5);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.8);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.9);
+}
+
+/* Glass Panels */
+.glass-sidebar {
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.96) 0%, rgba(15, 23, 42, 0.92) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.glass-header {
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sidebar Navigation Buttons */
+.nav-btn {
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.nav-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  transition: all 0.22s ease;
+  flex-shrink: 0;
+}
+
+.nav-btn:hover {
+  background: rgba(30, 41, 59, 0.5);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.nav-btn:hover .nav-icon-box {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--primary-amber);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.nav-btn:hover .nav-arrow {
+  opacity: 0.6;
+}
+
+.nav-btn.active {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.02));
+  color: #ffffff;
+  border-color: rgba(245, 158, 11, 0.25);
+  border-left: 3px solid var(--primary-amber);
+}
+
+.nav-btn.active .nav-icon-box {
+  background: var(--primary-amber);
+  color: #020617;
+  font-weight: bold;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+  border-color: var(--primary-amber);
+}
+
+.nav-btn.active .nav-arrow {
+  opacity: 1;
+  color: var(--primary-amber);
+}
+
+/* Badge counters */
+.badge-counter {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+
+.badge-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.quick-tool-btn {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+.quick-tool-btn:hover {
+  background: rgba(30, 41, 59, 0.6);
+  color: #ffffff;
+  border-color: rgba(6, 182, 212, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Sections visibility */
+.content-section {
+  display: none;
+}
+.content-section.active {
+  display: block;
+}
+
+/* Stagger Entrance Animations */
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 { animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.05s; opacity: 0; }
+.stagger-2 { animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.12s; opacity: 0; }
+.stagger-3 { animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.18s; opacity: 0; }
+.stagger-4 { animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.24s; opacity: 0; }
+
+/* Telemetry KPI Cards */
+.cyber-telemetry-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.cyber-telemetry-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+.cyber-telemetry-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* Filter Buttons */
+.job-filter-btn {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+.job-filter-btn:hover {
+  background: rgba(30, 41, 59, 0.8);
+  color: #ffffff;
+}
+.job-filter-btn.active {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--primary-amber);
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+}
+
+/* Work Order Cards */
+.work-order-card {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* Leaflet Dark Cyber Filter */
+.cyber-map-container .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(85%) contrast(92%) saturate(55%);
+}
+
+.leaflet-container {
+  background: #020617 !important;
+  font-family: inherit !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(15, 23, 42, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+  color: #f8fafc !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7) !important;
+  padding: 4px !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.95) !important;
+}
+
+/* Scanner Modal Laser Effect */
+.scanner-line {
+  animation: scanSweep 2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+@keyframes scanSweep {
+  0% { top: 4%; opacity: 0.9; }
+  100% { top: 96%; opacity: 0.9; }
+}
+
+/* Subtle Pulse for Ambient Background */
+.animate-pulse-slow {
+  animation: pulseAmbient 8s ease-in-out infinite;
+}
+@keyframes pulseAmbient {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(1.08); }
+}
+
+/* Toast Notification Styles */
+.cyber-toast {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 14px;
+  padding: 12px 18px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: auto;
+}
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
